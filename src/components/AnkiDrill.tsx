@@ -2,27 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import SpeakButton from "@/components/SpeakButton";
-import { DrillWord, vocabulary4000 } from "@/lib/vocabulary";
+import { DrillWord, vocabulary10000 } from "@/lib/vocabulary";
 
 type MemoryState = "unknown" | "uncertain" | "known";
 type Progress = Record<string, { state: MemoryState; reviews: number; lastSeen: number }>;
 
 const SESSION_SIZE = 20;
-const categoryLabels: Record<DrillWord["category"], string> = {
-  Sapaan: "Greetings",
-  Angka: "Numbers",
-  Keluarga: "Family",
-  Makan: "Food & drink",
-  Perjalanan: "Travel",
-  Rumah: "Home",
-  "Kata kerja": "Verbs",
-  Sifat: "Adjectives",
-  Waktu: "Time",
-  "Sekolah & kerja": "School & work",
-  Umum: "Everyday words",
-  "Vie courante": "Daily life",
-  Ungkapan: "Useful phrases",
-};
 
 function shuffleWords(words: DrillWord[]) {
   const shuffled = [...words];
@@ -49,12 +34,12 @@ export default function AnkiDrill() {
   }, []);
 
   const categories = useMemo(
-    () => ["All", ...Array.from(new Set(vocabulary4000.map((word) => word.category)))],
+    () => ["All", ...Array.from(new Set(vocabulary10000.map((word) => word.category)))],
     [],
   );
 
   const weakWords = useMemo(
-    () => vocabulary4000.filter((word) => progress[word.fr]?.state === "unknown" || progress[word.fr]?.state === "uncertain"),
+    () => vocabulary10000.filter((word) => progress[word.fr]?.state === "unknown" || progress[word.fr]?.state === "uncertain"),
     [progress],
   );
 
@@ -65,8 +50,8 @@ export default function AnkiDrill() {
 
   function startSession() {
     const source = category === "All"
-      ? vocabulary4000
-      : vocabulary4000.filter((word) => word.category === category);
+      ? vocabulary10000
+      : vocabulary10000.filter((word) => word.category === category);
 
     const weakKeys = new Set(weakWords.map((word) => word.fr));
     const prioritized = [
@@ -137,12 +122,12 @@ export default function AnkiDrill() {
           <div><strong>{knownCount}</strong><span>Know it</span></div>
           <div><strong>{uncertainCount}</strong><span>Unsure</span></div>
           <div><strong>{unknownCount}</strong><span>Learning</span></div>
-          <div><strong>{vocabulary4000.length.toLocaleString("en-US")}</strong><span>Total words</span></div>
+          <div><strong>{vocabulary10000.length.toLocaleString("en-US")}</strong><span>Total words</span></div>
         </div>
         <label>
           <span>Session topic</span>
           <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            {categories.map((item) => <option value={item} key={item}>{categoryLabels[item as DrillWord["category"]] ?? item}</option>)}
+            {categories.map((item) => <option value={item} key={item}>{item}</option>)}
           </select>
         </label>
         <label>
@@ -159,7 +144,7 @@ export default function AnkiDrill() {
       {!complete && current ? (
         <section className="anki-session" aria-live="polite">
           <div className="anki-meta">
-            <span>{categoryLabels[current.category]}</span>
+            <span>{current.category}</span>
             <strong>{index + 1} / {queue.length}</strong>
           </div>
           <div className="anki-progress"><span style={{ width: `${((index + 1) / queue.length) * 100}%` }} /></div>

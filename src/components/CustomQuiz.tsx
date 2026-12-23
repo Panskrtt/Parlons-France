@@ -3,6 +3,30 @@
 import { useMemo, useState } from "react";
 import { customQuestions, quizTopics } from "@/lib/quiz";
 
+type QuizDifficulty = "easy" | "medium" | "hard";
+type DifficultyFilter = "all" | QuizDifficulty;
+
+const difficultyOptions: {
+  id: DifficultyFilter;
+  label: string;
+  description: string;
+}[] = [
+  { id: "all", label: "All", description: "Mixed difficulty" },
+  { id: "easy", label: "Easy", description: "Basics & vocabulary" },
+  { id: "medium", label: "Medium", description: "Conjugation & patterns" },
+  { id: "hard", label: "Hard", description: "Combined rules & analysis" },
+];
+
+const easyTopics = ["alphabet", "articles", "numbers", "family", "everyday"];
+const hardTopics = ["passe-compose", "cod", "coi", "imparfait", "futur-simple", "conditionnel", "relatifs", "y-en", "comparaison"];
+
+function getQuestionDifficulty(question: typeof customQuestions[number]): QuizDifficulty {
+  if (question.difficulty) return question.difficulty;
+  if (hardTopics.includes(question.topic)) return "hard";
+  if (easyTopics.includes(question.topic) && (question.type ?? "choice") === "choice") return "easy";
+  return "medium";
+}
+
 export default function CustomQuiz() {
   const [topics, setTopics] = useState<string[]>(["all"]);
   const [count, setCount] = useState(10);
@@ -12,21 +36,29 @@ export default function CustomQuiz() {
   const [finished, setFinished] = useState(false);
   const [current, setCurrent] = useState(0);
   const [checked, setChecked] = useState(false);
-  const [difficulty, setDifficulty] = useState<"all" | "easy" | "medium" | "hard">("all");
+  const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
 
-  function questionDifficulty(question: typeof customQuestions[number]) {
-    if (question.difficulty) return question.difficulty;
-    if (["alphabet", "articles", "numbers", "family", "everyday"].includes(question.topic)) return "easy";
-    if (["passe-compose", "cod", "coi", "imparfait", "futur-simple", "conditionnel", "relatifs", "y-en", "comparaison"].includes(question.topic)) return "hard";
-    return "medium";
-  }
-
+  const questionsForTopics = useMemo(
+    () => customQuestions.filter((question) => topics.includes("all") || topics.includes(question.topic)),
+    [topics],
+  );
+  const difficultyCounts = useMemo(() => {
+    const counts: Record<DifficultyFilter, number> = {
+      all: questionsForTopics.length,
+      easy: 0,
+      medium: 0,
+      hard: 0,
+    };
+    for (const question of questionsForTopics) {
+      counts[getQuestionDifficulty(question)] += 1;
+    }
+    return counts;
+  }, [questionsForTopics]);
   const available = useMemo(
-    () => customQuestions.filter((question) =>
-      (topics.includes("all") || topics.includes(question.topic)) &&
-      (difficulty === "all" || questionDifficulty(question) === difficulty)
+    () => questionsForTopics.filter((question) =>
+      difficulty === "all" || getQuestionDifficulty(question) === difficulty
     ),
-    [topics, difficulty],
+    [questionsForTopics, difficulty],
   );
 
   function toggleTopic(topicId: string) {
@@ -129,15 +161,17 @@ export default function CustomQuiz() {
           <section className="difficulty-section">
             <span className="builder-label">2. Choose a difficulty</span>
             <div className="difficulty-options">
-              {([
-                ["all", "All"],
-                ["easy", "Easy"],
-                ["medium", "Medium"],
-                ["hard", "Hard"],
-              ] as const).map(([id, label]) => (
-                <button type="button" key={id} className={difficulty === id ? "selected" : ""} onClick={() => setDifficulty(id)}>
+              {difficultyOptions.map(({ id, label, description }) => (
+                <button
+                  type="button"
+                  key={id}
+                  className={difficulty === id ? "selected" : ""}
+                  onClick={() => setDifficulty(id)}
+                  aria-pressed={difficulty === id}
+                  disabled={id !== "all" && difficultyCounts[id] === 0}
+                >
                   <span>{label}</span>
-                  <small>{id === "all" ? "Mixed" : id === "easy" ? "Basics & vocabulary" : id === "medium" ? "Conjugation & patterns" : "Combined rules & analysis"}</small>
+                  <small>{description} · {difficultyCounts[id]} {difficultyCounts[id] === 1 ? "question" : "questions"}</small>
                 </button>
               ))}
             </div>
@@ -157,6 +191,9 @@ export default function CustomQuiz() {
           <button className="primary-button start-quiz" type="button" onClick={startQuiz} disabled={available.length === 0}>
             Start quiz
           </button>
+          {available.length === 0 && (
+            <p className="availability" role="status">No questions match this focus and difficulty. Choose another topic or difficulty.</p>
+          )}
           {available.length > 0 && available.length < count && (
             <p className="availability">This topic has {available.length} questions; the quiz will use all available questions.</p>
           )}

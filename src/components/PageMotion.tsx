@@ -19,8 +19,6 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
     root.classList.add("page-enter");
     const enterTimer = window.setTimeout(() => {
       root.classList.remove("page-enter");
-      measureLessonCards();
-      updateScroll();
     }, 760);
 
     // Assign varied reveal flavors to semantic blocks (avoid nesting hidden containers)
@@ -77,36 +75,6 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
         ".hero-art, .lesson-header, .drilling-header, .custom-quiz-header, .dictionary-header, .french-marquee",
       ),
     );
-
-    const lessonCards = Array.from(document.querySelectorAll<HTMLElement>("main .lesson-card"));
-    let cardBaseTops: number[] = [];
-
-    const measureLessonCards = () => {
-      if (lessonCards.length === 0) return;
-      const scrollY = window.scrollY || window.pageYOffset;
-      cardBaseTops = lessonCards.map((card) => {
-        const prevY = card.style.getPropertyValue("--card-y");
-        const prevScale = card.style.getPropertyValue("--card-scale");
-        card.style.setProperty("--card-y", "0px");
-        card.style.setProperty("--card-scale", "1");
-        const top = card.getBoundingClientRect().top + scrollY;
-        if (prevY) card.style.setProperty("--card-y", prevY);
-        if (prevScale) card.style.setProperty("--card-scale", prevScale);
-        return top;
-      });
-    };
-
-    if (!reduceMotion && lessonCards.length > 0) {
-      lessonCards.forEach((card) => card.classList.add("lesson-scroll-card"));
-      measureLessonCards();
-    } else {
-      lessonCards.forEach((card) => {
-        card.style.setProperty("--card-y", "0px");
-        card.style.setProperty("--card-scale", "1");
-        card.style.setProperty("--card-opacity", "1");
-        card.style.setProperty("--card-rx", "0deg");
-      });
-    }
 
     const driftTargets = pathname.startsWith("/belajar/")
       ? Array.from(
@@ -196,27 +164,6 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
           const drift = Math.max(-10, Math.min(10, (vh * 0.5 - rect.top - rect.height * 0.5) * 0.018));
           el.style.setProperty("--scroll-drift", `${drift.toFixed(2)}px`);
         });
-
-        // Continuous scroll-linked rise wave for lesson cards (re-animates both directions)
-        if (lessonCards.length > 0 && cardBaseTops.length === lessonCards.length) {
-          const isTwoCol = window.innerWidth > 920;
-          const startRatio = 1.04;
-          const endRatio = 0.66;
-          lessonCards.forEach((card, idx) => {
-            const colDelay = isTwoCol ? (idx % 2) * (vh * 0.06) : 0;
-            const naturalTop = cardBaseTops[idx] - scrollY;
-            const startY = vh * startRatio + colDelay;
-            const endY = vh * endRatio + colDelay;
-            const raw = (startY - naturalTop) / (startY - endY);
-            const clamped = Math.max(0, Math.min(1, raw));
-            const eased = 1 - Math.pow(1 - clamped, 3);
-
-            card.style.setProperty("--card-y", `${((1 - eased) * 72).toFixed(2)}px`);
-            card.style.setProperty("--card-scale", `${(0.9 + eased * 0.1).toFixed(4)}`);
-            card.style.setProperty("--card-opacity", `${(0.08 + eased * 0.92).toFixed(3)}`);
-            card.style.setProperty("--card-rx", `${((1 - eased) * 11).toFixed(2)}deg`);
-          });
-        }
       }
 
       rafId = 0;
@@ -227,30 +174,13 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       rafId = window.requestAnimationFrame(updateScroll);
     };
 
-    const onResize = () => {
-      measureLessonCards();
-      onScroll();
-    };
-
     updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
-
-    let resizeObserver: ResizeObserver | undefined;
-    const mainEl = document.querySelector("main");
-    if (!reduceMotion && "ResizeObserver" in window && mainEl && lessonCards.length > 0) {
-      resizeObserver = new ResizeObserver(() => {
-        measureLessonCards();
-        onScroll();
-      });
-      resizeObserver.observe(mainEl);
-    }
+    window.addEventListener("resize", onScroll, { passive: true });
 
     // Safety fallback so nothing ever stays invisible on short/tall jumps
     const safetyTimer = window.setTimeout(() => {
       revealInView();
-      measureLessonCards();
-      updateScroll();
     }, 600);
 
     return () => {
@@ -259,8 +189,7 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       settleTimers.forEach((t) => window.clearTimeout(t));
       root.classList.remove("page-enter");
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      resizeObserver?.disconnect();
+      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
     };

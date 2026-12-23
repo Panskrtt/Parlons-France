@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { listLessons } from "@/lib/content";
-import { vocabulary4000 } from "@/lib/vocabulary";
+import { vocabulary10000 } from "@/lib/vocabulary";
 import LevelJourney from "@/components/LevelJourney";
 import LessonIllustration from "@/components/LessonIllustration";
+import LessonScrollCard from "@/components/LessonScrollCard";
 
 const marqueePhrases = [
   "Bonjour",
@@ -20,7 +21,7 @@ const marqueePhrases = [
 export default async function Home() {
   const lessons = await listLessons();
   const levels = [...new Set(lessons.map((lesson) => lesson.level))];
-  const vocabTotal = vocabulary4000.length.toLocaleString("en-US");
+  const vocabTotal = vocabulary10000.length.toLocaleString("en-US");
 
   return (
     <div className="home-page">
@@ -176,23 +177,24 @@ export default async function Home() {
               </div>
               <div className="lesson-grid">
                 {levelLessons.map((lesson, index) => (
-                  <Link
-                    className="lesson-card"
-                    href={`/belajar/${lesson.level}/${lesson.slug}`}
-                    key={`${lesson.level}/${lesson.slug}`}
-                  >
-                    <span className="lesson-number">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="lesson-card-copy">
-                      <span className="lesson-type">{level.toUpperCase()} · Lesson {index + 1}</span>
-                      <h3>{lesson.title}</h3>
-                      <span className="lesson-action">
-                        Explore lesson <b aria-hidden="true">→</b>
+                  <LessonScrollCard key={`${lesson.level}/${lesson.slug}`} columnIndex={index % 2}>
+                    <Link
+                      className="lesson-card"
+                      href={`/belajar/${lesson.level}/${lesson.slug}`}
+                    >
+                      <span className="lesson-number">{String(index + 1).padStart(2, "0")}</span>
+                      <div className="lesson-card-copy">
+                        <span className="lesson-type">{level.toUpperCase()} · Lesson {index + 1}</span>
+                        <h3>{lesson.title}</h3>
+                        <span className="lesson-action">
+                          Explore lesson <b aria-hidden="true">→</b>
+                        </span>
+                      </div>
+                      <span className="lesson-icon" aria-hidden="true">
+                        <LessonIllustration slug={lesson.slug} title={lesson.title} />
                       </span>
-                    </div>
-                    <span className="lesson-icon" aria-hidden="true">
-                      <LessonIllustration slug={lesson.slug} title={lesson.title} />
-                    </span>
-                  </Link>
+                    </Link>
+                  </LessonScrollCard>
                 ))}
               </div>
             </div>
@@ -223,7 +225,7 @@ export default async function Home() {
             <span className="feature-chip">{vocabTotal} words</span>
           </div>
           <h2>Train everyday vocabulary with Anki-style sessions</h2>
-          <p>Master high-frequency words and phrases in bite-sized 20-card decks with audio pronunciation and smart review queues.</p>
+          <p>Master single high-frequency French words in bite-sized 20-card decks with audio pronunciation and smart review queues.</p>
           <div className="feature-actions">
             <Link className="primary-button feature-btn" href="/drilling">
               Start drilling <span aria-hidden="true">→</span>
