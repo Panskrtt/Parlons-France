@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
 import { customQuestions, quizTopics } from "@/lib/quiz";
 
 type QuizDifficulty = "easy" | "medium" | "hard";
@@ -37,6 +38,8 @@ export default function CustomQuiz() {
   const [current, setCurrent] = useState(0);
   const [checked, setChecked] = useState(false);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "guest">("idle");
+  const savedRunRef = useRef(false);
 
   const questionsForTopics = useMemo(
     () => customQuestions.filter((question) => topics.includes("all") || topics.includes(question.topic)),
@@ -83,10 +86,43 @@ export default function CustomQuiz() {
     setFinished(false);
     setCurrent(0);
     setChecked(false);
+    setSaveStatus("idle");
+    savedRunRef.current = false;
   }
 
   function finishQuiz() {
     setFinished(true);
+    if (savedRunRef.current) return;
+    savedRunRef.current = true;
+    const computedScore = questions.filter((question, index) => isCorrect(question, answers[index])).length;
+    const computedWeak = Object.entries(
+      questions.reduce<Record<string, number>>((counts, question, index) => {
+        if (!isCorrect(question, answers[index])) {
+          counts[question.topic] = (counts[question.topic] ?? 0) + 1;
+        }
+        return counts;
+      }, {}),
+    )
+      .sort((a, b) => b[1] - a[1])
+      .map(([topicId]) => topicId);
+
+    setSaveStatus("saving");
+    fetch("/api/history/quiz", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topics,
+        difficulty,
+        score: computedScore,
+        total: questions.length,
+        weakTopics: computedWeak,
+      }),
+    })
+      .then(async (res) => {
+        const data = (await res.json()) as { saved?: boolean };
+        setSaveStatus(data.saved ? "saved" : "guest");
+      })
+      .catch(() => setSaveStatus("guest"));
   }
 
   const score = finished
@@ -336,7 +372,14 @@ export default function CustomQuiz() {
             <>
               <div className={`quiz-result ${score === questions.length ? "perfect" : ""}`} role="status">
                 <strong>{score === questions.length ? "Perfect!" : score >= questions.length * 0.7 ? "Very good!" : "Good effort!"}</strong>
-                <span>{score} correct answers out of {questions.length} questions.</span>
+                <span>
+                  {score} correct answers out of {questions.length} questions.{" "}
+                  {saveStatus === "saved" ? (
+                    <Link className="inline-history-link" href="/riwayat">Saved to history →</Link>
+                  ) : saveStatus === "guest" ? (
+                    <Link className="inline-history-link" href="/riwayat">Sign in to save history</Link>
+                  ) : null}
+                </span>
               </div>
               {weakList.length > 0 && (
                 <section className="mistake-analysis" aria-labelledby="mistake-heading">

@@ -55,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/kamus">Dictionary</Link>
               <Link href="/drilling">Vocabulary drill</Link>
               <Link href="/kuis">Custom quiz</Link>
+              <Link href="/riwayat">My history</Link>
             </div>
             <div className="footer-signoff">
               <span className="footer-tricolor" aria-hidden="true"><i /><i /><i /></span>

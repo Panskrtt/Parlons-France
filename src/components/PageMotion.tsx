@@ -35,6 +35,7 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       { selector: "main .drilling-header", variant: "scale-in" },
       { selector: "main .custom-quiz-header", variant: "scale-in" },
       { selector: "main .dictionary-header", variant: "scale-in" },
+      { selector: "main .history-header", variant: "scale-in" },
       { selector: "main .lesson-introduction", variant: "fade-up" },
       { selector: "main .grammar-card", variant: "slide-left", staggerStep: 65 },
       { selector: "main .vocab-card", variant: "card-tilt", staggerStep: 35 },

@@ -7,8 +7,9 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "/", label: "Lessons", match: (p: string) => p === "/" || p.startsWith("/belajar/") },
   { href: "/kamus", label: "Dictionary", match: (p: string) => p.startsWith("/kamus") },
-  { href: "/drilling", label: "Vocabulary drill", match: (p: string) => p.startsWith("/drilling") },
-  { href: "/kuis", label: "Custom quiz", match: (p: string) => p.startsWith("/kuis") },
+  { href: "/drilling", label: "Drill", match: (p: string) => p.startsWith("/drilling") },
+  { href: "/kuis", label: "Quiz", match: (p: string) => p.startsWith("/kuis") },
+  { href: "/riwayat", label: "History", match: (p: string) => p.startsWith("/riwayat") },
 ];
 
 export default function SiteNav() {

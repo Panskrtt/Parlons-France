@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { submitQuiz } from "@/app/belajar/[level]/[lesson]/actions";
 
@@ -61,7 +62,14 @@ export default function Quiz({ level, lesson, questions }: Props) {
       {finished && result && (
         <div className={`quiz-result ${result.score === result.total ? "perfect" : ""}`} role="status">
           <strong>{result.score === result.total ? "Perfect!" : "Good effort!"}</strong>
-          <span>Your score: {result.score}/{result.total}. {result.saved ? "Saved." : "Keep practising!"}</span>
+          <span>
+            Your score: {result.score}/{result.total}.{" "}
+            {result.saved ? (
+              <Link className="inline-history-link" href="/riwayat">Saved to history →</Link>
+            ) : (
+              <Link className="inline-history-link" href="/riwayat">Sign in to save history</Link>
+            )}
+          </span>
         </div>
       )}
     </div>

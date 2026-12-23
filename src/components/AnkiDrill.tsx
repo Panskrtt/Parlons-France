@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import SpeakButton from "@/components/SpeakButton";
 import { DrillWord, vocabulary10000 } from "@/lib/vocabulary";
@@ -27,10 +28,60 @@ export default function AnkiDrill() {
   const [retry, setRetry] = useState<DrillWord[]>([]);
   const [complete, setComplete] = useState(false);
   const [mode, setMode] = useState<"fr-id" | "id-fr" | "mix">("fr-id");
+  const [userName, setUserName] = useState<string | null>(null);
+  const [syncState, setSyncState] = useState<"loading" | "synced" | "guest">("loading");
 
   useEffect(() => {
-    const saved = localStorage.getItem("parlons-vocab-progress");
-    if (saved) setProgress(JSON.parse(saved));
+    let localProgress: Progress = {};
+    try {
+      const saved = localStorage.getItem("parlons-vocab-progress");
+      if (saved) localProgress = JSON.parse(saved);
+    } catch {
+      localProgress = {};
+    }
+    setProgress(localProgress);
+
+    let cancelled = false;
+    fetch("/api/history", { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) {
+          if (!cancelled) setSyncState("guest");
+          return;
+        }
+        const data = (await res.json()) as {
+          user?: { name: string };
+          vocabProgress?: Progress;
+        };
+        if (cancelled) return;
+        const remoteProgress = data.vocabProgress ?? {};
+        const merged: Progress = { ...localProgress };
+        for (const [word, rec] of Object.entries(remoteProgress)) {
+          const localRec = merged[word];
+          if (!localRec || rec.lastSeen >= localRec.lastSeen) {
+            merged[word] = rec;
+          }
+        }
+        setProgress(merged);
+        localStorage.setItem("parlons-vocab-progress", JSON.stringify(merged));
+        setUserName(data.user?.name ?? null);
+        setSyncState("synced");
+
+        // Sync any local guest progress up to the user's account
+        if (Object.keys(localProgress).length > 0) {
+          fetch("/api/history/vocab", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ bulk: localProgress }),
+          }).catch(() => undefined);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSyncState("guest");
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const categories = useMemo(
@@ -39,19 +90,30 @@ export default function AnkiDrill() {
   );
 
   const weakWords = useMemo(
-    () => vocabulary10000.filter((word) => progress[word.fr]?.state === "unknown" || progress[word.fr]?.state === "uncertain"),
+    () =>
+      vocabulary10000.filter(
+        (word) => progress[word.fr]?.state === "unknown" || progress[word.fr]?.state === "uncertain",
+      ),
     [progress],
   );
 
-  function saveProgress(next: Progress) {
+  function saveProgress(next: Progress, ratedWord?: string, ratedState?: MemoryState) {
     setProgress(next);
     localStorage.setItem("parlons-vocab-progress", JSON.stringify(next));
+    if (syncState === "synced" && ratedWord && ratedState) {
+      fetch("/api/history/vocab", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word: ratedWord, state: ratedState }),
+      }).catch(() => undefined);
+    }
   }
 
   function startSession() {
-    const source = category === "All"
-      ? vocabulary10000
-      : vocabulary10000.filter((word) => word.category === category);
+    const source =
+      category === "All"
+        ? vocabulary10000
+        : vocabulary10000.filter((word) => word.category === category);
 
     const weakKeys = new Set(weakWords.map((word) => word.fr));
     const prioritized = [
@@ -68,7 +130,7 @@ export default function AnkiDrill() {
 
   useEffect(() => {
     if (queue.length === 0) startSession();
-    // eslint-disable-next-line react-hooks-exhaustive-hooks
+    // eslint-disable-next-line react-hooks/exhaustive-hooks
   }, []);
 
   const current = queue[index];
@@ -82,7 +144,7 @@ export default function AnkiDrill() {
   function rate(state: MemoryState) {
     if (!current) return;
     const previous = progress[current.fr];
-    const next = {
+    const next: Progress = {
       ...progress,
       [current.fr]: {
         state,
@@ -90,7 +152,7 @@ export default function AnkiDrill() {
         lastSeen: Date.now(),
       },
     };
-    saveProgress(next);
+    saveProgress(next, current.fr, state);
 
     if (state !== "known") {
       setRetry((items) => {
@@ -117,28 +179,59 @@ export default function AnkiDrill() {
 
   return (
     <div className="anki-page">
+      <div className="sync-status-bar">
+        {syncState === "synced" ? (
+          <span className="sync-pill is-synced">
+            <i aria-hidden="true" /> Synced to <strong>{userName ?? "your account"}</strong> · <Link href="/riwayat">View history</Link>
+          </span>
+        ) : syncState === "guest" ? (
+          <span className="sync-pill is-guest">
+            Saved on this device only · <Link href="/riwayat">Sign in to sync across sessions →</Link>
+          </span>
+        ) : null}
+      </div>
+
       <section className="anki-controls">
         <div className="anki-progress-cards">
-          <div><strong>{knownCount}</strong><span>Know it</span></div>
-          <div><strong>{uncertainCount}</strong><span>Unsure</span></div>
-          <div><strong>{unknownCount}</strong><span>Learning</span></div>
-          <div><strong>{vocabulary10000.length.toLocaleString("en-US")}</strong><span>Total words</span></div>
+          <div>
+            <strong>{knownCount.toLocaleString("en-US")}</strong>
+            <span>Know it</span>
+          </div>
+          <div>
+            <strong>{uncertainCount.toLocaleString("en-US")}</strong>
+            <span>Unsure</span>
+          </div>
+          <div>
+            <strong>{unknownCount.toLocaleString("en-US")}</strong>
+            <span>Learning</span>
+          </div>
+          <div>
+            <strong>{vocabulary10000.length.toLocaleString("en-US")}</strong>
+            <span>Total words</span>
+          </div>
         </div>
-        <label>
-          <span>Session topic</span>
-          <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            {categories.map((item) => <option value={item} key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label>
-          <span>Practice direction</span>
-          <select value={mode} onChange={(event) => setMode(event.target.value as "fr-id" | "id-fr" | "mix")}>
-            <option value="fr-id">French to English</option>
-            <option value="id-fr">English to French</option>
-            <option value="mix">Mixed directions</option>
-          </select>
-        </label>
-        <button type="button" className="primary-button" onClick={startSession}>New session · 20 words</button>
+
+        <div className="anki-control-row">
+          <label>
+            <span>Session topic</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value)}>
+              {categories.map((item) => (
+                <option value={item} key={item}>{item}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Practice direction</span>
+            <select value={mode} onChange={(event) => setMode(event.target.value as "fr-id" | "id-fr" | "mix")}>
+              <option value="fr-id">French to English</option>
+              <option value="id-fr">English to French</option>
+              <option value="mix">Mixed directions</option>
+            </select>
+          </label>
+          <button type="button" className="primary-button" onClick={startSession}>
+            New session · 20 words
+          </button>
+        </div>
       </section>
 
       {!complete && current ? (
@@ -147,7 +240,9 @@ export default function AnkiDrill() {
             <span>{current.category}</span>
             <strong>{index + 1} / {queue.length}</strong>
           </div>
-          <div className="anki-progress"><span style={{ width: `${((index + 1) / queue.length) * 100}%` }} /></div>
+          <div className="anki-progress">
+            <span style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
+          </div>
           <article className="anki-card" key={`${current.fr}-${direction}-${revealed}`}>
             <div className="anki-card-head">
               <span>{direction === "fr-id" ? "French" : "English"}</span>
@@ -158,8 +253,21 @@ export default function AnkiDrill() {
               <h2>{prompt}</h2>
               {revealed && (
                 <div className="anki-reveal">
-                  <span>{direction === "fr-id" ? "English" : "French"}</span>
-                  <strong>{answer}</strong>
+                  <div className="anki-definition">
+                    <span>Definition</span>
+                    <p>{current.id}</p>
+                  </div>
+                  {direction === "id-fr" && (
+                    <div className="anki-definition">
+                      <span>French word</span>
+                      <p>{answer}</p>
+                    </div>
+                  )}
+                  <div className="anki-example">
+                    <span>Example</span>
+                    <p className="anki-example-fr" lang="fr">{current.exampleFr}</p>
+                    <p className="anki-example-en">{current.exampleEn}</p>
+                  </div>
                 </div>
               )}
             </div>
@@ -167,18 +275,21 @@ export default function AnkiDrill() {
 
           {!revealed ? (
             <button type="button" className="primary-button anki-show" onClick={() => setRevealed(true)}>
-              {direction === "fr-id" ? "Reveal English meaning" : "Reveal French phrase"}
+              Reveal answer, definition & example
             </button>
           ) : (
-            <div className="anki-rating" aria-label="Rate your recall">
+            <div className="anki-rating" aria-label="Memory rating">
               <button type="button" className="rating unknown" onClick={() => rate("unknown")}>
-                <strong>Still learning</strong><span>Review it now</span>
+                <strong>Still learning</strong>
+                <span>Review it now</span>
               </button>
               <button type="button" className="rating uncertain" onClick={() => rate("uncertain")}>
-                <strong>Unsure</strong><span>Review it soon</span>
+                <strong>Unsure</strong>
+                <span>Review it soon</span>
               </button>
               <button type="button" className="rating known" onClick={() => rate("known")}>
-                <strong>Know it</strong><span>Move to longer-term review</span>
+                <strong>Know it</strong>
+                <span>Move to longer-term review</span>
               </button>
             </div>
           )}
@@ -187,13 +298,19 @@ export default function AnkiDrill() {
         <section className="anki-complete">
           <span className="section-kicker">Session complete</span>
           <h2>Great work. Your progress has been saved.</h2>
-          <p>{retry.length > 0
-            ? `${retry.length} words are ready for another review.`
-            : "No words need another review this session."}</p>
+          <p>
+            {retry.length > 0
+              ? `${retry.length} words are ready for another review.`
+              : "No words need another review this session."}
+          </p>
           {retry.length > 0 && (
-            <button type="button" className="primary-button" onClick={retryWeak}>Review {retry.length} words</button>
+            <button type="button" className="primary-button" onClick={retryWeak}>
+              Review {retry.length} words
+            </button>
           )}
-          <button type="button" className="secondary-button" onClick={startSession}>Start the next session</button>
+          <button type="button" className="secondary-button" onClick={startSession}>
+            Start the next session
+          </button>
         </section>
       )}
     </div>

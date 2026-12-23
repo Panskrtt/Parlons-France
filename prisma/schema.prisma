@@ -7,12 +7,59 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// userId ditambahkan setelah fitur login dibuat
-model Attempt {
+model User {
+  id            String              @id @default(cuid())
+  name          String
+  email         String              @unique
+  passwordHash  String
+  createdAt     DateTime            @default(now())
+  sessions      Session[]
+  attempts      Attempt[]
+  customQuizzes CustomQuizAttempt[]
+  vocabProgress VocabProgress[]
+}
+
+model Session {
   id        String   @id @default(cuid())
-  level     String
-  lesson    String
-  score     Int
-  total     Int
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
   createdAt DateTime @default(now())
+}
+
+model Attempt {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level       String
+  lesson      String
+  lessonTitle String?
+  score       Int
+  total       Int
+  createdAt   DateTime @default(now())
+}
+
+model CustomQuizAttempt {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topics     String[]
+  difficulty String
+  score      Int
+  total      Int
+  weakTopics String[]
+  createdAt  DateTime @default(now())
+}
+
+model VocabProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word      String
+  state     String
+  reviews   Int      @default(1)
+  lastSeen  DateTime @default(now())
+
+  @@unique([userId, word])
 }
