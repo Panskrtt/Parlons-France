@@ -1,0 +1,23 @@
+{
+  "title": "Révision finale A1 (Ulangan akhir)",
+  "grammar": [
+    "A1 memadukan sapaan, identitas, tata bahasa dasar, dan situasi sehari-hari.",
+    "Gunakan être untuk identitas, avoir untuk kepemilikan dan usia.",
+    "Ucapkan present untuk kebiasaan sekarang dan passé composé untuk aksi yang selesai.",
+    "Prioritaskan komunikasi: sapa, minta sesuatu, tanyakan lokasi, dan ungkapkan negasi."
+  ],
+  "vocabulary": [
+    { "fr": "Je m'appelle", "id": "Nama saya" },
+    { "fr": "Je voudrais", "id": "Saya ingin" },
+    { "fr": "Où est ?", "id": "Di mana?" },
+    { "fr": "Combien ça coûte ?", "id": "Berapa harganya?" },
+    { "fr": "Je ne comprends pas", "id": "Saya tidak mengerti" },
+    { "fr": "À bientôt", "id": "Sampai nanti" }
+  ],
+  "quiz": [
+    { "question": "Kalimat identitas yang tepat?", "options": ["Je m'appelle Léa", "Je appelle Léa", "Léa appelle je"], "answer": 0 },
+    { "question": "Bentuk négation yang tepat?", "options": ["Je ne comprends pas", "Je comprends ne pas", "Je pas comprends"], "answer": 0 },
+    { "question": "Ungkapan untuk memesan sopan?", "options": ["Je voudrais", "Je suis", "Je viens"], "answer": 0 },
+    { "question": "Bentuk passé composé dari parler?", "options": ["j'ai parlé", "je suis parlé", "je parle"], "answer": 0 }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Les pronoms relatifs (Menghubungkan kalimat)",
+  "grammar": [
+    "Pronom relatif menghubungkan kalimat dan menggantikan kata yang disebutkan sebelumnya.",
+    "Qui menggantikan subjek: Le garçon qui parle est français.",
+    "Que menggantikan objek langsung: Le livre que je lis est intéressant.",
+    "Dont menggantikan à atau de: Voici le livre dont je parle. Kata dont juga dipakai untuk kepemilikan: C'est l'homme dont je connais la sœur.",
+    "Où menggantikan waktu atau tempat: La ville où j'habite est grande. Le jour où je suis arrivé.",
+    "Jangan membingungkan que dan qui dari posisi kata kerja: que diikuti subjek; qui diikuti kata kerja atau kata benda."
+  ],
+  "vocabulary": [
+    { "fr": "qui", "id": "yang (sebagai subjek)" },
+    { "fr": "que", "id": "yang (sebagai objek)" },
+    { "fr": "dont", "id": "yang/dari siapa/dari apa" },
+    { "fr": "où", "id": "di mana/kapan" },
+    { "fr": "Le film que j'ai vu", "id": "Film yang saya tonton" },
+    { "fr": "La maison où je vis", "id": "Rumah tempat saya tinggal" }
+  ],
+  "quiz": [
+    { "question": "Pronom relatif untuk subjek?", "options": ["qui", "que", "dont"], "answer": 0 },
+    { "question": "Pronom relatif untuk objek langsung?", "options": ["qui", "que", "où"], "answer": 1 },
+    { "question": "Kalimat yang benar?", "options": ["Le livre que je lis", "Le livre qui je lis", "Le livre dont je lis"], "answer": 0 },
+    { "question": "Pronom untuk tempat?", "options": ["dont", "où", "qui"], "answer": 1 }
+  ]
+}

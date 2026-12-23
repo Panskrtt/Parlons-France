@@ -1,0 +1,28 @@
+{
+  "title": "L'accord du participe passé (Keselarasan participe passé)",
+  "grammar": [
+    "Keselarasan participe passé tergantung pada kata kerja bantu dan posisi objek.",
+    "Avec être, participe passé umumnya setuju dengan subjek: Elle est partie. Ils sont venus.",
+    "Dengan avoir, participe passé tidak otomatis setuju. Il a parlé. Elle a mangé.",
+    "Participe passé tetap setuju dengan COD sebelum avoir: J'ai acheté la robe → Je l'ai achetée.",
+    "Pada objek jamak: J'ai vu les fleurs → Je les ai vues.",
+    "Pada kata kerja réfléchi, keselarasan dapat mengikuti objek langsung: Elle s'est lavée. Elle s'est lavé les mains.",
+    "Les mains adalah COD sesudah kata kerja dalam contoh kedua, jadi ada perbedaan:",
+    "se adalah COI dalam se laver les mains dan participe tidak perlu e.",
+    "Pada pronoun relatif, COD sebelum kata kerja dapat memengaruhi keselarasan.",
+    "Kesalahan umum adalah menambahkan -e otomatis pada semua passé composé dengan avoir. Lihat posisi objek terlebih dahulu."
+  ],
+  "vocabulary": [
+    { "fr": "Parti / partie", "id": "berangkat" },
+    { "fr": "Venu / venue", "id": "datang" },
+    { "fr": "Mangé", "id": "dimakan" },
+    { "fr": "Acheter", "id": "membeli" },
+    { "fr": "Vu / vue", "id": "dilihat" },
+    { "fr": "Lavé / lavée", "id": "dicuci" }
+  ],
+  "quiz": [
+    { "question": "Elle est ... ?", "options": ["partie", "parti", "partis"], "answer": 0 },
+    { "question": "J'ai acheté une robe. Bentuk dengan le?", "options": ["Je l'ai achetée", "Je l'ai acheté", "Je le ai achetée"], "answer": 0 },
+    { "question": "Elle s'est ... les mains.", "options": ["lavé", "lavée", "lavés"], "answer": 0 }
+  ]
+}

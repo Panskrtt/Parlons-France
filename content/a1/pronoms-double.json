@@ -1,0 +1,28 @@
+{
+  "title": "Les doubles pronoms (Dua pronom dalam satu kalimat)",
+  "grammar": [
+    "Kalimat dapat memiliki COD dan COI sekaligus. Susunan pronoun harus mengikuti urutan Prancis, bukan urutan Indonesia.",
+    "Urutan umum adalah: me, te, se, nous, vous, lalu le, la, les, lalu lui, leur, lalu y, lalu en.",
+    "Contoh bentuk sederhana: Je le lui donne. Je = subjek, le = benda langsung, lui = penerima, donne = kata kerja.",
+    "Untuk orang ketiga, lihat perbedaan: Je donne le livre à Paul. → Je le lui donne.",
+    "Untuk tempat dan jumlah: Il y donne. Il en donne. Y menggantikan tempat, en menggantikan kuantitas atau de.",
+    "Pada kata kerja majemuk, pronoun diletakkan sebelum kata kerja bantu: Je le lui ai donné.",
+    "Pada futur proche dan infinitif, pronoun umumnya diletakkan sebelum infinitif: Je vais le lui donner.",
+    "Dalam bentuk negatif, seluruh blok pronoun tetap mengikuti ne dan pas: Je ne le lui ai pas donné.",
+    "Kesalahan sering terjadi karena menerjemahkan urutan kata secara langsung. Latih pola dengan memecah fungsi setiap kata.",
+    "Struktur praktis: temukan subjek → temukan kata benda langsung → temukan penerima → pilih pronoun → susun menurut urutan."
+  ],
+  "vocabulary": [
+    { "fr": "Je le lui donne", "id": "Saya memberikannya kepadanya" },
+    { "fr": "Nous les leur envoyons", "id": "Kami mengirimkan semuanya kepada mereka" },
+    { "fr": "Tu me l'as montré", "id": "Kamu sudah menunjukkan itu kepadaku" },
+    { "fr": "Elle nous en parle", "id": "Dia membicarakan sebagian kepada kami" },
+    { "fr": "Je vais vous y accompagner", "id": "Saya akan menemani Anda ke sana" }
+  ],
+  "quiz": [
+    { "question": "Je donne le livre à Paul. Bentuk paling tepat?", "options": ["Je le lui donne", "Je lui le donne", "Je la lui donne"], "answer": 0 },
+    { "question": "Posisi pronoun pada passé composé?", "options": ["Sebelum kata kerja bantu", "Sesudah participe passé", "Sesudah subjek dan kata kerja"], "answer": 0 },
+    { "question": "Je vais envoyer les lettres à Marie. Bentuk?", "options": ["Je vais les lui envoyer", "Je vais lui les envoyer", "Je les vais lui envoyer"], "answer": 0 },
+    { "question": "Bentuk negatif yang tepat?", "options": ["Je ne le lui ai pas donné", "Je ne lui ai pas le donné", "Je ne ai pas le lui donné"], "answer": 0 }
+  ]
+}

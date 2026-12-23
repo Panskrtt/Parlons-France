@@ -1,0 +1,22 @@
+{
+  "title": "La position (Posisi dan arah)",
+  "grammar": [
+    "Sur = di atas, sous = di bawah, dans = di dalam.",
+    "Devant = di depan, derrière = di belakang, à côté de = di samping.",
+    "À gauche = ke kiri, à droite = ke kanan, tout droit = lurus.",
+    "Gunakan Où ... ? untuk menanyakan lokasi."
+  ],
+  "vocabulary": [
+    { "fr": "Sur la table", "id": "Di atas meja" },
+    { "fr": "Sous la chaise", "id": "Di bawah kursi" },
+    { "fr": "Dans la salle", "id": "Di dalam ruangan" },
+    { "fr": "À côté de", "id": "Di samping" },
+    { "fr": "Tout droit", "id": "Lurus" },
+    { "fr": "Là-bas", "id": "Di sana" }
+  ],
+  "quiz": [
+    { "question": "Arti \"à côté de\"?", "options": ["Di bawah", "Di samping", "Di belakang"], "answer": 1 },
+    { "question": "Arti \"tout droit\"?", "options": ["Belok kiri", "Lurus", "Berhenti"], "answer": 1 },
+    { "question": "Arti \"sous\"?", "options": ["Di atas", "Di bawah", "Di dalam"], "answer": 1 }
+  ]
+}

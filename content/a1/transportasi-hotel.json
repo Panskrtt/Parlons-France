@@ -1,0 +1,22 @@
+{
+  "title": "Voyager (Transportasi dan hotel)",
+  "grammar": [
+    "En untuk moda: en bus, en train, en taxi.",
+    "À untuk sepeda atau jalan kaki: à pied, à vélo.",
+    "Pour réserver = untuk memesan.",
+    "Une chambre pour deux personnes = kamar untuk dua orang."
+  ],
+  "vocabulary": [
+    { "fr": "Le train", "id": "Kereta" },
+    { "fr": "Un billet", "id": "Tiket" },
+    { "fr": "Une chambre", "id": "Kamar" },
+    { "fr": "La clé", "id": "Kunci" },
+    { "fr": "À quelle heure ?", "id": "Pukul berapa?" },
+    { "fr": "Est-ce que vous avez ?", "id": "Apakah Anda punya?" }
+  ],
+  "quiz": [
+    { "question": "Arti \"un billet\"?", "options": ["Tiket", "Koper", "Peta"], "answer": 0 },
+    { "question": "\"En train\" berarti?", "options": ["Dengan kereta", "Dengan pesawat", "Jalan kaki"], "answer": 0 },
+    { "question": "Arti \"une chambre\"?", "options": ["Kamar", "Kursi", "Bandara"], "answer": 0 }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Depuis, il y a et dans (Waktu berkelanjutan)",
+  "grammar": [
+    "Depuis menyatakan durasi sejak titik masa lalu sampai sekarang dan biasanya dipakai dengan présent.",
+    "Je travaille ici depuis 2022. J'habite à Paris depuis trois ans.",
+    "Il y a menyatakan waktu yang lalu: Je suis arrivé il y a deux heures.",
+    "Dans menyatakan kapan sesuatu akan terjadi: Je pars dans dix minutes.",
+    "Depuis combien de temps digunakan untuk menanyakan durasi: Depuis combien de temps habitez-vous ici?",
+    "Pendekatan il y a dan depuis berbeda. Depuis berfokus pada durasi berkelanjutan; il y a berfokus pada kejadian lampau.",
+    "Pendant menyatakan durasi yang selesai: J'ai dormi pendant huit heures.",
+    "En menyatakan waktu yang diperlukan: Je suis venu en deux heures.",
+    "Pour menyatakan durasi yang direncanakan: Je pars pour trois semaines.",
+    "Gunakan passé composé dengan il y a dan pendant untuk aksi selesai."
+  ],
+  "vocabulary": [
+    { "fr": "Depuis", "id": "sejak" },
+    { "fr": "Il y a", "id": "yang lalu" },
+    { "fr": "Dans", "id": "dalam / nanti" },
+    { "fr": "Pendant", "id": "selama" },
+    { "fr": "En", "id": "dalam waktu" },
+    { "fr": "Depuis combien de temps", "id": "sejak berapa lama" }
+  ],
+  "quiz": [
+    { "question": "Untuk tinggal sejak tiga tahun?", "options": ["j'habite depuis trois ans", "j'habite il y a trois ans", "j'habite dans trois ans"], "answer": 0 },
+    { "question": "Untuk tiba dua jam yang lalu?", "options": ["il y a deux heures", "depuis deux heures", "dans deux heures"], "answer": 0 },
+    { "question": "Untuk berangkat sepuluh menit lagi?", "options": ["dans dix minutes", "depuis dix minutes", "il y a dix minutes"], "answer": 0 }
+  ]
+}

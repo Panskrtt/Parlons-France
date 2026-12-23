@@ -1,0 +1,22 @@
+{
+  "title": "Les verbes en -er (Kata kerja present)",
+  "grammar": [
+    "Hampir semua kata kerja berakhiran -er dikonjugasikan dengan menghapus -er.",
+    "Akhiran present: je -e, tu -es, il/elle/on -e.",
+    "nous -ons, vous -ez, ils/elles -ent.",
+    "Contoh parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent."
+  ],
+  "vocabulary": [
+    { "fr": "Je parle", "id": "Saya berbicara" },
+    { "fr": "Tu habites", "id": "Kamu tinggal" },
+    { "fr": "Il mange", "id": "Dia laki-laki makan" },
+    { "fr": "Nous aimons", "id": "Kami menyukai" },
+    { "fr": "Vous écoutez", "id": "Anda mendengarkan" },
+    { "fr": "Ils travaillent", "id": "Mereka bekerja" }
+  ],
+  "quiz": [
+    { "question": "Konjugasi je untuk \"parler\"?", "options": ["parles", "parle", "parlons"], "answer": 1 },
+    { "question": "Konjugasi nous untuk \"manger\"?", "options": ["mangeons", "mangent", "manges"], "answer": 0 },
+    { "question": "Arti \"Vous écoutez\"?", "options": ["Anda mendengarkan", "Saya mendengarkan", "Kami mendengar"], "answer": 0 }
+  ]
+}

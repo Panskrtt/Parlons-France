@@ -1,0 +1,22 @@
+{
+  "title": "Au café (Di kedai kopi)",
+  "grammar": [
+    "Untuk memesan dengan sopan: Je voudrais … (Saya ingin …).",
+    "Untuk menanyakan harga: Combien ça coûte ? (Berapa harganya?)",
+    "Gunakan s'il vous plaît untuk meminta sesuatu dengan sopan.",
+    "Contoh: Je voudrais un café, s'il vous plaît."
+  ],
+  "vocabulary": [
+    { "fr": "Un café", "id": "Secangkir kopi" },
+    { "fr": "Une eau", "id": "Segelas air" },
+    { "fr": "Une baguette", "id": "Roti baguette" },
+    { "fr": "L'addition", "id": "Tagihan" },
+    { "fr": "Je voudrais", "id": "Saya ingin" },
+    { "fr": "S'il vous plaît", "id": "Tolong / silakan" }
+  ],
+  "quiz": [
+    { "question": "Kalimat yang sopan untuk memesan?", "options": ["Je voudrais un café", "Un café maintenant", "Donne-moi un café"], "answer": 0 },
+    { "question": "Arti \"L'addition\"?", "options": ["Menu", "Tagihan", "Meja"], "answer": 1 },
+    { "question": "Ungkapan untuk berterima kepada pelayan?", "options": ["Bonjour", "Merci", "Pourquoi"], "answer": 1 }
+  ]
+}

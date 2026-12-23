@@ -1,0 +1,22 @@
+{
+  "title": "Les chiffres (Angka dan waktu)",
+  "grammar": [
+    "Angka dasar: un 1, deux 2, trois 3, quatre 4, cinq 5, six 6, sept 7, huit 8, neuf 9, dix 10.",
+    "Belasan: onze 11, douze 12, treize 13, quatorze 14, quinze 15, seize 16.",
+    "Untuk jam gunakan Il est: Il est trois heures.",
+    "Untuk setengah jam gunakan et demie: Il est trois heures et demie."
+  ],
+  "vocabulary": [
+    { "fr": "Zéro", "id": "Nol" },
+    { "fr": "Vingt", "id": "Dua puluh" },
+    { "fr": "Trente", "id": "Tiga puluh" },
+    { "fr": "Quelle heure est-il ?", "id": "Jam berapa sekarang?" },
+    { "fr": "Il est midi", "id": "Sekarang tengah hari" },
+    { "fr": "Il est minuit", "id": "Sekarang tengah malam" }
+  ],
+  "quiz": [
+    { "question": "Arti \"vingt\"?", "options": ["12", "20", "30"], "answer": 1 },
+    { "question": "Pertanyaan untuk menanyakan jam?", "options": ["Où ?", "Quelle heure est-il ?", "Comment ?"], "answer": 1 },
+    { "question": "Arti \"Il est trois heures\"?", "options": ["Sekarang pukul tiga", "Tiga hari", "Tiga tahun"], "answer": 0 }
+  ]
+}

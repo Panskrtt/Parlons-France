@@ -1,0 +1,28 @@
+{
+  "title": "Le discours indirect (Kalimat tidak langsung)",
+  "grammar": [
+    "Kalimat tidak langsung melaporkan perkataan orang lain tanpa tanda kutip.",
+    "Pertanyaan oui/non: Il demande si tu viens.",
+    "Pertanyaan kata tanya: Elle demande où tu habites.",
+    "Pernyataan: Il dit qu'il est fatigué.",
+    "Perintah: Elle dit de partir. Elle demande de venir.",
+    "Dalam bahasa Prancis tertulis, hindari que setelah kata kerja yang sudah bermakna keinginan jika tidak perlu.",
+    "Perubahan waktu terjadi jika kalimat utama lampau: il dit qu'il vient → il a dit qu'il venait.",
+    "Hari ini menjadi ce jour-là. Demain menjadi le lendemain. Hier menjadi la veille.",
+    "Il m'a dit que dan elle m'a demandé si adalah pola yang sangat umum.",
+    "Ketika mentransformasi kalimat langsung, ubah orang, kata ganti, urutan, dan kadang waktu secara konsisten."
+  ],
+  "vocabulary": [
+    { "fr": "Il dit que", "id": "dia berkata bahwa" },
+    { "fr": "Elle demande si", "id": "dia bertanya apakah" },
+    { "fr": "Il demande où", "id": "dia bertanya di mana" },
+    { "fr": "Elle demande de", "id": "dia meminta untuk" },
+    { "fr": "Aujourd'hui", "id": "hari ini" },
+    { "fr": "Ce jour-là", "id": "hari itu" }
+  ],
+  "quiz": [
+    { "question": "Pernyataan tidak langsung?", "options": ["Il dit qu'il vient", "Il dit si il vient", "Il dit que vient"], "answer": 0 },
+    { "question": "Pertanyaan ya/tidak?", "options": ["Il demande si tu viens", "Il demande que tu viens", "Il demande si venir"], "answer": 0 },
+    { "question": "Perintah tidak langsung?", "options": ["Elle demande de partir", "Elle demande partir", "Elle demande que partir"], "answer": 0 }
+  ]
+}

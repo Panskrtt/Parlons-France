@@ -1,0 +1,28 @@
+{
+  "title": "Les prépositions de lieu (Preposisi tempat)",
+  "grammar": [
+    "À dipakai untuk kota dan arah: je vais à Paris.",
+    "En dipakai untuk beberapa negara feminin: je suis en France.",
+    "Au dipakai untuk negara maskulin: je vais au Japon.",
+    "Aux dipakai untuk negara atau tempat jamak: je suis aux États-Unis.",
+    "De atau du menunjukan asal: je viens de Paris, je viens du Japon.",
+    "Des dipakai untuk asal dari negara jamak: je viens des États-Unis.",
+    "Sur berarti di atas; sous berarti di bawah; dans berarti di dalam.",
+    "Devant berarti di depan; derrière berarti di belakang; à côté de berarti di samping.",
+    "Chez dipakai untuk rumah atau tempat pemilik kegiatan: chez Marie, chez le médecin.",
+    "Jangan menerjemahkan each preposition secara literal karena konteks negara dan kota sangat spesifik."
+  ],
+  "vocabulary": [
+    { "fr": "À Paris", "id": "di Paris" },
+    { "fr": "En France", "id": "di Prancis" },
+    { "fr": "Au Japon", "id": "di Jepang" },
+    { "fr": "Aux États-Unis", "id": "di Amerika Serikat" },
+    { "fr": "Chez moi", "id": "di rumah saya" },
+    { "fr": "À côté de", "id": "di samping" }
+  ],
+  "quiz": [
+    { "question": "Untuk kota?", "options": ["à", "en", "au"], "answer": 0 },
+    { "question": "Untuk negara maskulin?", "options": ["au", "en", "aux"], "answer": 0 },
+    { "question": "Untuk rumah seseorang?", "options": ["chez", "dans", "vers"], "answer": 0 }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Se présenter (Memperkenalkan diri)",
+  "grammar": [
+    "Je m'appelle + nama untuk berkata: Nama saya …",
+    "Je suis + negara/profesi/asal. Contoh: Je suis étudiant (Saya seorang pelajar).",
+    "J'habite à + kota untuk menyebut tempat tinggal: J'habite à Paris.",
+    "Posisi kata: Je = saya, tu = kamu akrab, il = dia laki-laki, elle = dia perempuan."
+  ],
+  "vocabulary": [
+    { "fr": "Je m'appelle Marie", "id": "Nama saya Marie" },
+    { "fr": "Enchanté", "id": "Senang berkenalan" },
+    { "fr": "D'où venez-vous ?", "id": "Anda berasal dari mana?" },
+    { "fr": "Je viens d'Indonésie", "id": "Saya berasal dari Indonesia" },
+    { "fr": "J'habite à Jakarta", "id": "Saya tinggal di Jakarta" },
+    { "fr": "Je suis étudiant", "id": "Saya seorang pelajar" }
+  ],
+  "quiz": [
+    { "question": "Ungkapan untuk menyebut nama?", "options": ["Je suis", "Je m'appelle", "J'habite"], "answer": 1 },
+    { "question": "Arti \"J'habite à Jakarta\"?", "options": ["Saya dari Jakarta", "Saya tinggal di Jakarta", "Saya berlibur ke Jakarta"], "answer": 1 },
+    { "question": "Ungkapan saat senang berkenalan?", "options": ["Enchanté", "Au revoir", "Merci"], "answer": 0 }
+  ]
+}

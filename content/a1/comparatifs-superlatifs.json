@@ -1,0 +1,25 @@
+{
+  "title": "Comparatifs et superlatifs (Perbandingan)",
+  "grammar": [
+    "Perbandingan memakai plus ... que, moins ... que, atau aussi ... que.",
+    "Contoh: Paris est plus grand que Lyon. Cette rue est moins chère que celle-ci. Elle est aussi rapide que son frère.",
+    "Adjektiva harus sesuai gender dan jumlah kata benda yang diterangkan.",
+    "Superlatif memakai le/la/les plus atau le/la/les moins sebelum adjektiva: le plus rapide, la moins chère.",
+    "Pengecualian utama untuk bon: meilleur/meilleure/meilleurs/meilleures. Untuk bien: mieux.",
+    "Pengecualian mauvais/bad: plus mauvais atau pire dalam gaya tertentu. Pada tahap ini, gunakan plus mauvais jika belum yakin."
+  ],
+  "vocabulary": [
+    { "fr": "plus ... que", "id": "lebih ... daripada" },
+    { "fr": "moins ... que", "id": "kurang ... daripada" },
+    { "fr": "aussi ... que", "id": "sama ... dengan" },
+    { "fr": "le plus", "id": "paling" },
+    { "fr": "meilleur", "id": "lebih baik" },
+    { "fr": "mieux", "id": "lebih baik (kata keterangan)" }
+  ],
+  "quiz": [
+    { "question": "Lebih besar daripada?", "options": ["plus grand que", "moins grand que", "aussi grand que"], "answer": 0 },
+    { "question": "Sama cepat dengan?", "options": ["plus rapide que", "moins rapide que", "aussi rapide que"], "answer": 2 },
+    { "question": "Superlatif yang tepat untuk kota?", "options": ["le plus beau", "plus beau que", "aussi beau"], "answer": 0 },
+    { "question": "Bentuka superlatif dari bon?", "options": ["meilleur", "plus meilleur", "bon plus"], "answer": 0 }
+  ]
+}

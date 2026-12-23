@@ -1,0 +1,30 @@
+{
+  "title": "Les connecteurs du discours (Kata penghubung wacana)",
+  "grammar": [
+    "Penghubung membantu membuat cerita dan argumentasi mengalir.",
+    "D'abord, ensuite, puis, enfin menyusun urutan.",
+    "Mais menyatakan kontras; pourtant dan cependant menyatakan kontras yang lebih kuat.",
+    "Parce que menyatakan sebab; donc menyatakan akibat.",
+    "D'ailleurs menambahkan informasi; en fait mengoreksi atau memperjelas.",
+    "En revanche menyatakan kebalikan atau perbandingan.",
+    "Tout d'abord memberi awal formal; finalement memberi kesimpulan.",
+    "Néanmoins dan toutefois adalah penghubung formal untuk tetap meskipun.",
+    "Jangan menumpuk banyak penghubung dalam satu kalimat.",
+    "Gunakan satu penghubung utama, lalu tambah detail secara bertahap."
+  ],
+  "vocabulary": [
+    { "fr": "D'abord", "id": "pertama-tama" },
+    { "fr": "Ensuite", "id": "kemudian" },
+    { "fr": "Puis", "id": "lalu" },
+    { "fr": "Enfin", "id": "akhirnya" },
+    { "fr": "Cependant", "id": "namun" },
+    { "fr": "Pourtant", "id": "meskipun begitu" },
+    { "fr": "D'ailleurs", "id": "lagi pula" },
+    { "fr": "En revanche", "id": "sebaliknya" }
+  ],
+  "quiz": [
+    { "question": "Untuk urutan?", "options": ["d'abord ... ensuite", "mais", "donc"], "answer": 0 },
+    { "question": "Untuk kontras?", "options": ["pourtant", "parce que", "puis"], "answer": 0 },
+    { "question": "Untuk menambah informasi?", "options": ["d'ailleurs", "sinon", "afin"], "answer": 0 }
+  ]
+}

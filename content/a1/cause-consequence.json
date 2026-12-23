@@ -1,0 +1,31 @@
+{
+  "title": "Cause, conséquence et but (Sebab, akibat, tujuan)",
+  "grammar": [
+    "Parce que menyampaikan sebab langsung dalam bahasa percakapan: Je reste parce que il pleut.",
+    "Préposition parce que diikuti klausa; à cause de diikuti kata benda: à cause de la pluie.",
+    "Grâce à menyatakan sebab positif: Grâce à mon ami, j'ai trouvé le travail.",
+    "Donc dan alors menyatakan akibat sederhana: Il pleut, donc je prends un taxi.",
+    "C'est pourquoi dan par conséquent memberikan akibat yang lebih formal.",
+    "Pour dan afin de menyatakan tujuan. Pour + infinitif jika subjek sama.",
+    "Afin que menyatakan tujuan dengan subjek berbeda dan diikuti subjonctif.",
+    "Car dan puisque menyediakan sebab dalam penjelasan tertulis atau percakapan.",
+    "De peur que dan de peur de menyatakan alasan menghindari sesuatu.",
+    "Gunakan satu penghubung utama agar kalimat tidak berulang atau terlalu berat."
+  ],
+  "vocabulary": [
+    { "fr": "Parce que", "id": "karena" },
+    { "fr": "À cause de", "id": "karena/disebabkan oleh" },
+    { "fr": "Grâce à", "id": "berkat" },
+    { "fr": "Donc", "id": "jadi" },
+    { "fr": "C'est pourquoi", "id": "oleh karena itu" },
+    { "fr": "Pour", "id": "untuk" },
+    { "fr": "Afin de", "id": "agar/untuk" },
+    { "fr": "Puisque", "id": "karena" }
+  ],
+  "quiz": [
+    { "question": "Sebab diikuti kata benda?", "options": ["à cause de la pluie", "parce que", "pour"], "answer": 0 },
+    { "question": "Akibat paling sederhana?", "options": ["donc", "parce que", "afin de"], "answer": 0 },
+    { "question": "Sebab positif?", "options": ["grâce à", "à cause de", "c'est pourquoi"], "answer": 0 },
+    { "question": "Tujuan dengan infinitif?", "options": ["pour étudier", "donc étudie", "parce que étudie"], "answer": 0 }
+  ]
+}

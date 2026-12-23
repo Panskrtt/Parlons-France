@@ -1,0 +1,25 @@
+{
+  "title": "Le conditionnel présent (Permintaan sopan dan kemungkinan)",
+  "grammar": [
+    "Conditionnel présent digunakan untuk permintaan sopan, saran, keinginan, dan situasi hipotetis.",
+    "Untuk kata kerja -er dan -ir, mulailah dari akar futur, lalu tambahkan akhiran imparfait: -ais, -ais, -ait, -ions, -iez, -aient.",
+    "Je voudrais un café. Je pourrais vous aider. Nous aimerions réserver une table.",
+    "Frasa sopan yang sangat berguna: voudrais, pourrais, aurais, aimerais, devrait.",
+    "Untuk kalimat bersyarat: Si j'avais plus de temps, je voyagerais davantage. Pengandaian memakai imparfait pada si, conditionnel pada hasil.",
+    "Bedakan: je veux = saya ingin (langsung), je voudrais = saya ingin (lebih sopan)."
+  ],
+  "vocabulary": [
+    { "fr": "Je voudrais", "id": "Saya ingin" },
+    { "fr": "Pourriez-vous", "id": "Bisakah Anda" },
+    { "fr": "Nous pourrions", "id": "Kami dapat" },
+    { "fr": "Il devrait", "id": "Dia seharusnya" },
+    { "fr": "J'aimerais", "id": "Saya akan suka" },
+    { "fr": "Si j'avais...", "id": "Jika saya punya..." }
+  ],
+  "quiz": [
+    { "question": "Penggunaan conditionnel untuk permintaan sopan?", "options": ["Je voudrais", "Je veux", "Je vais vouloir"], "answer": 0 },
+    { "question": "Akhiran je dalam conditionnel?", "options": ["-ai", "-ais", "-ait"], "answer": 1 },
+    { "question": "Kalimat bersyarat yang tepat?", "options": ["Si j'ai le temps, je voyagerai", "Si j'avais le temps, je voyagerais", "Si j'aurai le temps, je voyage"], "answer": 1 },
+    { "question": "Artinya \"Pourriez-vous m'aider ?\"?", "options": ["Bisakah Anda membantu saya?", "Anda sedang membantu saya?", "Anda sudah membantu saya?"], "answer": 0 }
+  ]
+}

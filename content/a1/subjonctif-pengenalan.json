@@ -1,0 +1,28 @@
+{
+  "title": "Le subjonctif (Pengenalan suasana kemungkinan)",
+  "grammar": [
+    "Subjonctif dipakai setelah ungkapan kemungkinan, keraguan, keinginan, emosi, kebutuhan, atau tujuan.",
+    "Ungkapan standar: Il faut que, Je veux que, J'espère que, Je suis heureux que.",
+    "Dua subjek yang berbeda sering membutuhkan subjonctif: Je veux que tu viennes.",
+    "Untuk kata kerja reguler, mulai dari bentuk ils/elles présent tanpa -ent lalu tambahkan -e, -es, -e, -ions, -iez, -ent.",
+    "Parler → ils parlent → que je parle, que tu parles, qu'il parle, que nous parlions.",
+    "Être dan avoir memiliki bentuk khusus: que je sois, que tu sois, que nous soyons; que j'aie, que tu aies.",
+    "Faire dan aller juga memiliki bentuk tidak beraturan: que je fasse, que j'aille.",
+    "Il faut que, il est important que, il est possible que selalu diikuti subjonctif.",
+    "Espanol tidak gunakan subjonctif setelah bahwa atau di indication: Je pense que tu viens.",
+    "Jangan membingungkan subjonctif dengan futur atau conditionnel. Bentuk ini menyatakan sikap penutur terhadap tindakan."
+  ],
+  "vocabulary": [
+    { "fr": "Il faut que", "id": "perlu agar" },
+    { "fr": "Je veux que", "id": "Saya ingin agar" },
+    { "fr": "Il est possible que", "id": "Ada kemungkinan bahwa" },
+    { "fr": "Je doute que", "id": "Saya ragu bahwa" },
+    { "fr": "Je suis heureux que", "id": "Saya senang bahwa" },
+    { "fr": "Pour que", "id": "agar/supaya" }
+  ],
+  "quiz": [
+    { "question": "Ungkapan yang diikuti subjonctif?", "options": ["Il faut que", "Je sais que", "Je pense que"], "answer": 0 },
+    { "question": "Kalimat yang benar?", "options": ["Je veux que tu viennes", "Je veux que tu viens", "Je veux tu viennes"], "answer": 0 },
+    { "question": "Ekspresi kepastian biasanya?", "options": ["Je pense que", "Il faut que", "Je doute que"], "answer": 0 }
+  ]
+}

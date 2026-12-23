@@ -1,0 +1,28 @@
+{
+  "title": "Le gérondif (Serentak dan cara melakukan)",
+  "grammar": [
+    "Gérondif dibentuk dari en + participe présent.",
+    "Participe présent dibentuk dari akar nous présent tanpa -ons + -ant.",
+    "Parler → nous parlons → en parlant.",
+    "Gérondif menyatakan cara atau kondisi ketika tindakan berlangsung.",
+    "En mangeant, je regarde la télévision. = Sambil makan, saya menonton televisi.",
+    "En prenant le bus, on économise de l'argent. = Dengan naik bus, orang menghemat uang.",
+    "Subjek gérondif dan subjek utama umumnya sama.",
+    "Pengecualian utama: être → en étant, avoir → en ayant, savoir → en sachant.",
+    "Jangan mengacaukan gérondif dengan infinitif setelah en.",
+    "Gérondif sering membuat kalimat ringkas dan natural."
+  ],
+  "vocabulary": [
+    { "fr": "En parlant", "id": "sambil berbicara" },
+    { "fr": "En attendant", "id": "sementara menunggu" },
+    { "fr": "En mangeant", "id": "sambil makan" },
+    { "fr": "En allant", "id": "selagi pergi" },
+    { "fr": "En étant", "id": "dengan menjadi" },
+    { "fr": "En ayant", "id": "dengan memiliki" }
+  ],
+  "quiz": [
+    { "question": "Rumus gérondif?", "options": ["en + participe présent", "pour + infinitif", "avec + nom"], "answer": 0 },
+    { "question": "Bentuk gérondif dari parler?", "options": ["en parlant", "en parle", "en parler"], "answer": 0 },
+    { "question": "Makna \"En mangeant\"?", "options": ["Sambil makan", "Untuk makan", "Sudah makan"], "answer": 0 }
+  ]
+}

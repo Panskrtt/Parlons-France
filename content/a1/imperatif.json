@@ -1,0 +1,24 @@
+{
+  "title": "L'impératif (Perintah dan ajakan)",
+  "grammar": [
+    "Impératif dipakai untuk memberi perintah, instruksi, nasihat, atau ajakan.",
+    "Untuk kata kerja -er, bentuk tu umumnya tanpa s: Parle !, Mange !.",
+    "Être, avoir, dan aller memiliki bentuk khusus: Sois patient !, Aie confiance !, Va !",
+    "Bentuk positif: pronoun objek diletakkan sesudah kata kerja dengan tanda hubung: Téléphone-moi ! / Regardez-nous !",
+    "Bentuk negatif: pronoun sebelum kata kerja: Ne me téléphone pas ! / Ne les regarde pas !"
+  ],
+  "vocabulary": [
+    { "fr": "Ecoute !", "id": "Dengarkan!" },
+    { "fr": "Parle !", "id": "Berbicara!" },
+    { "fr": "Attends !", "id": "Tunggu!" },
+    { "fr": "Soyons prudents !", "id": "Mari berhati-hati!" },
+    { "fr": "Ne parle pas !", "id": "Jangan bicara!" },
+    { "fr": "Allons-y !", "id": "Mari pergi!" }
+  ],
+  "quiz": [
+    { "question": "Bentuk imperatif tu untuk parler?", "options": ["Parle", "Parles", "Parlez"], "answer": 0 },
+    { "question": "Cara positif memakai pronoun?", "options": ["Sesudah kata kerja", "Sebelum kata kerja", "Di akhir kalimat"], "answer": 0 },
+    { "question": "Bentuk negatif dari \"me parle\"?", "options": ["Ne me parle pas", "Me ne parle pas", "Ne parle me pas"], "answer": 0 },
+    { "question": "Arti \"Allons-y\"?", "options": ["Mari kita pergi", "Dia pergi", "Saya sudah pergi"], "answer": 0 }
+  ]
+}

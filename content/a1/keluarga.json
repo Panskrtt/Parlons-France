@@ -1,0 +1,22 @@
+{
+  "title": "La famille (Keluarga)",
+  "grammar": [
+    "Le père berarti ayah; la mère berarti ibu.",
+    "Le frère berarti saudara laki-laki; la sœur berarti saudara perempuan.",
+    "Le fils berarti anak laki-laki; la fille berarti anak perempuan.",
+    "Les parents berarti orang tua; les grands-parents berarti kakek dan nenek."
+  ],
+  "vocabulary": [
+    { "fr": "Le père", "id": "Ayah" },
+    { "fr": "La mère", "id": "Ibu" },
+    { "fr": "Le frère", "id": "Saudara laki-laki" },
+    { "fr": "La sœur", "id": "Saudara perempuan" },
+    { "fr": "Mon oncle", "id": "Paman saya" },
+    { "fr": "Ma tante", "id": "Bibi saya" }
+  ],
+  "quiz": [
+    { "question": "Arti \"la mère\"?", "options": ["Ayah", "Ibu", "Bibi"], "answer": 1 },
+    { "question": "Arti \"le frère\"?", "options": ["Saudara perempuan", "Saudara laki-laki", "Anak laki-laki"], "answer": 1 },
+    { "question": "Arti \"les parents\"?", "options": ["Anak-anak", "Orang tua", "Kakek-nenek"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Les pronoms y et en",
+  "grammar": [
+    "Y menggantikan tempat atau objek yang diperkenalkan dengan à: Je vais à Paris → J'y vais.",
+    "Y juga menggantikan à + benda dalam sejumlah konstruksi: Je pense à mon projet → J'y pense.",
+    "En menggantikan de + benda atau tempat: Je viens de Paris → J'en viens.",
+    "En menggantikan kuantitas atau partitif: Vous avez du café ? J'en ai. Ils veulent des pommes ? Ils en veulent.",
+    "Posisi y dan en umumnya sebelum kata kerja: J'y vais, J'en prends. Untuk imperatif positif: Vas-y ! / Prends-en !",
+    "Pada passé composé, en dan y tetap berada sebelum kata kerja bantu: J'en ai acheté."
+  ],
+  "vocabulary": [
+    { "fr": "J'y vais", "id": "Saya pergi ke sana" },
+    { "fr": "J'y pense", "id": "Saya memikirkan itu" },
+    { "fr": "J'en viens", "id": "Saya datang dari sana" },
+    { "fr": "J'en veux", "id": "Saya menginginkan sebagian" },
+    { "fr": "Vas-y", "id": "Silakan/ayolah pergi" },
+    { "fr": "Prends-en", "id": "Ambil sedikit" }
+  ],
+  "quiz": [
+    { "question": "Y menggantikan?", "options": ["à + tempat atau ide", "jamak orang", "kata sifat"], "answer": 0 },
+    { "question": "Je vais à Lyon →", "options": ["J'y vais", "J'en vais", "Je vais y"], "answer": 0 },
+    { "question": "En menggantikan?", "options": ["de + benda atau kuantitas", "orang setelah à", "kata kerja"], "answer": 0 },
+    { "question": "Tu veux du pain ?", "options": ["Oui, j'en veux", "Oui, j'y veux", "Oui, je le veux"], "answer": 0 }
+  ]
+}

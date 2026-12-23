@@ -1,0 +1,22 @@
+{
+  "title": "En ville (Arah dan belanja)",
+  "grammar": [
+    "À gauche berarti ke kiri; à droite berarti ke kanan.",
+    "Tout droit berarti lurus.",
+    "Où est ... ? dipakai untuk menanyakan lokasi.",
+    "Je voudrais ... dipakai untuk meminta atau membeli sesuatu dengan sopan."
+  ],
+  "vocabulary": [
+    { "fr": "À gauche", "id": "Ke kiri" },
+    { "fr": "À droite", "id": "Ke kanan" },
+    { "fr": "Tout droit", "id": "Lurus" },
+    { "fr": "Où est la gare ?", "id": "Di mana stasiun kereta?" },
+    { "fr": "Combien ça coûte ?", "id": "Berapa harganya?" },
+    { "fr": "Je voudrais ça", "id": "Saya ingin itu" }
+  ],
+  "quiz": [
+    { "question": "Arti \"à gauche\"?", "options": ["Ke kiri", "Ke kanan", "Belok"], "answer": 0 },
+    { "question": "Kalimat untuk menanyakan harga?", "options": ["Quelle heure ?", "Combien ça coûte ?", "Où allez-vous ?"], "answer": 1 },
+    { "question": "Arti \"tout droit\"?", "options": ["Lurus", "Berhenti", "Berbalik"], "answer": 0 }
+  ]
+}

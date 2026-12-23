@@ -1,0 +1,33 @@
+{
+  "title": "Les formes de négation (Negasi lanjutan)",
+  "grammar": [
+    "Negasi dalam bahasa Prancis tidak selalu memakai pas. Bentuk alternatif dipilih menurut makna yang ingin disampaikan.",
+    "Ne ... jamais menyatakan tidak pernah: Je ne regarde jamais la télévision. Ne ... plus menyatakan tidak lagi: Je ne travaille plus ici.",
+    "Ne ... rien merujuk pada tidak ada benda atau tidak ada apa pun: Il ne veut rien. Ne ... personne merujuk pada tidak ada orang: Je ne connais personne.",
+    "Ne ... aucun(e) menentukan tidak satu pun dari pilihan tertentu: Je n'ai aucun problème. Aucun bersifat feminin pada aucune.",
+    "Ne ... ni ... ni menyatakan negasi terhadap dua unsur sekaligus: Je n'aime ni le café ni le thé.",
+    "Ne ... que berarti hanya, bukan negasi penuh. Karena itu pas tidak digunakan: Je ne mange que des légumes.",
+    "Pada kata kerja majemuk, ne dan unsur negatif mengapit kata kerja bantu. Contoh: Elle n'a jamais compris. Elle ne s'est rien acheté.",
+    "Pada infinitif, letakkan negasi sebelum bentuk infinitif: Ne rien dire. Ne pas toucher. Ne jamais sortir.",
+    "Dalam bahasa lisan, ne sering dihilangkan, tetapi bahasa formal tetap memakai ne lengkap.",
+    "Untuk menjawab pertanyaan negatif, gunakan Si untuk membantah jawaban negatif: Tu ne viens pas ? — Si, je viens."
+  ],
+  "vocabulary": [
+    { "fr": "Jamais", "id": "tidak pernah" },
+    { "fr": "Plus", "id": "tidak lagi" },
+    { "fr": "Rien", "id": "tidak ada apa pun" },
+    { "fr": "Personne", "id": "tidak ada siapa pun" },
+    { "fr": "Aucun", "id": "tidak satu pun (maskulin)" },
+    { "fr": "Aucune", "id": "tidak satu pun (feminin)" },
+    { "fr": "Ni", "id": "baik/tidak juga" },
+    { "fr": "Que", "id": "hanya" },
+    { "fr": "Si", "id": "ya, sebagai bantahan" }
+  ],
+  "quiz": [
+    { "question": "Kalimat yang berarti saya tidak pernah pergi?", "options": ["Je ne vais jamais", "Je vais rien", "Je ne vais plus jamais"], "answer": 0 },
+    { "question": "Bentuk untuk tidak lagi?", "options": ["ne ... plus", "ne ... rien", "ne ... que"], "answer": 0 },
+    { "question": "Arti \"Je ne vois personne\"?", "options": ["Saya melihat seseorang", "Saya tidak melihat siapa pun", "Saya melihat tidak ada"], "answer": 1 },
+    { "question": "Negasi untuk dua pilihan?", "options": ["ni ... ni", "rien ... rien", "que ... que"], "answer": 0 },
+    { "question": "Si digunakan untuk?", "options": ["Membantah pertanyaan negatif", "Menambah negasi", "Menanyakan waktu"], "answer": 0 }
+  ]
+}

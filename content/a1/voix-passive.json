@@ -1,0 +1,28 @@
+{
+  "title": "La voix passive (Kalimat pasif)",
+  "grammar": [
+    "Kalimat aktif menekankan pelaku; kalimat pasif menekankan objek atau tindakan.",
+    "Rumus: subjek pasif + être (konjugasi sesuai waktu) + participe passé.",
+    "Aktif: Le chef prépare le repas. Pasif: Le repas est préparé par le chef.",
+    "Participe passé setuju dengan subjek pasif dalam gender dan jumlah.",
+    "Contoh masa lampau: Le musée a été construit en 1900.",
+    "Contoh masa depan: Les lettres seront envoyées demain.",
+    "Kata par memperkenalkan pelaku: par le chef. Kata de dipakai pada perasaan atau deskripsi: aimé de tous.",
+    "Kalimat pasif tidak selalu lebih baik. Gunakan on untuk kalimat aktif yang alamiah dalam percakapan.",
+    "Aktif dengan on: On a fermé le magasin. Pasif: Le magasin a été fermé.",
+    "Jangan memakai kalimat pasif untuk semua tindakan; varian on atau pronominal sering lebih natural."
+  ],
+  "vocabulary": [
+    { "fr": "Être préparé", "id": "disiapkan" },
+    { "fr": "Être construit", "id": "dibangun" },
+    { "fr": "Être fermé", "id": "ditutup" },
+    { "fr": "Être envoyé", "id": "dikirim" },
+    { "fr": "Par", "id": "oleh" },
+    { "fr": "On", "id": "orang/kita dalam kalimat umum" }
+  ],
+  "quiz": [
+    { "question": "Rumus dasar suara pasif?", "options": ["être + participe passé", "avoir + infinitif", "aller + infinitif"], "answer": 0 },
+    { "question": "Le livre est ... ?", "options": ["écrit", "écrire", "écrit par"], "answer": 0 },
+    { "question": "Alternatif alami untuk pasif?", "options": ["on", "dont", "que"], "answer": 0 }
+  ]
+}

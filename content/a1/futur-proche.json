@@ -1,0 +1,25 @@
+{
+  "title": "Le futur proche (Rencana yang akan segera terjadi)",
+  "grammar": [
+    "Futur proche dipakai untuk kejadian yang akan terjadi segera atau untuk rencana. Rumus: sujet + aller (konjugasi présent) + infinitif.",
+    "Contoh positif: Je vais manger. (Saya akan makan.) / Nous allons partir. (Kami akan berangkat.)",
+    "Negasi dibentuk mengapit kata kerja aller: Je ne vais pas manger. / Elle ne va jamais sortir.",
+    "Ingat: infinitif tidak berubah. Yang dikonjugasikan hanya aller. Aujourd'hui je vais étudier; demain je vais visiter Paris.",
+    "Bedakan futur proche dengan masa kini: Je vais au travail = Saya pergi ke tempat kerja (di tempat tujuan). Je vais travailler = Saya akan bekerja."
+  ],
+  "vocabulary": [
+    { "fr": "Je vais + infinitif", "id": "Saya akan ..." },
+    { "fr": "Tu vas travailler", "id": "Kamu akan bekerja" },
+    { "fr": "Il va arriver", "id": "Dia akan tiba" },
+    { "fr": "Nous allons visiter", "id": "Kami akan mengunjungi" },
+    { "fr": "Vous allez dîner", "id": "Anda akan makan malam" },
+    { "fr": "Ils vont partir", "id": "Mereka akan berangkat" }
+  ],
+  "quiz": [
+    { "question": "Rumus futur proche?", "options": ["aller + infinitif", "être + participe passé", "avoir + infinitif"], "answer": 0 },
+    { "question": "Bentuk yang benar: je / partir?", "options": ["Je vais partir", "Je vais partis", "Je suis partir"], "answer": 0 },
+    { "question": "Bentuk negatif yang benar?", "options": ["Je ne vais pas manger", "Je vais ne pas manger", "Je pas vais manger"], "answer": 0 },
+    { "question": "Arti \"Nous allons visiter Paris\"?", "options": ["Kami sudah mengunjungi Paris", "Kami akan mengunjungi Paris", "Kami mengunjungi Paris setiap hari"], "answer": 1 },
+    { "question": "Siapa yang dikonjugasikan pada \"tu vas étudier\"?", "options": ["étudier", "vas", "tu dan étudier"], "answer": 1 }
+  ]
+}

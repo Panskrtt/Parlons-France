@@ -1,0 +1,40 @@
+{
+  "title": "La négation (Kalimat negatif)",
+  "grammar": [
+    "Bentuk negatif dasar adalah ne ... pas. ne diletakkan sebelum kata kerja atau kata kerja bantu, sedangkan pas sesudahnya: Je ne parle pas. Dalam bentuk majemuk, pas mengapit kata kerja bantu: Je n'ai pas parlé.",
+    "Ne ... jamais berarti tidak pernah: Je ne voyage jamais. Urutan tetap ne + kata kerja + jamais. Untuk menjadi pertanyaan: Est-ce que tu voyages jamais ?",
+    "Ne ... rien berarti tidak apa-apa atau tidak ada apa pun sebagai objek: Je ne vois rien. Perhatikan bahwa rien dapat menjadi subjek dengan urutan khusus: Rien ne change.",
+    "Ne ... personne berarti tidak ada orang atau tidak bertemu siapa pun: Je ne vois personne. Jika personne menjadi objek, pas tidak dipakai: Je ne connais personne, bukan Je ne connais pas personne.",
+    "Ne ... plus berarti tidak lagi atau sudah tidak: Je ne fume plus. Ne ... jamais dapat dipakai juga untuk pola kebiasaan; ne ... plus memperhatikan perubahan keadaan.",
+    "Ne ... aucun(e) berarti tidak satu pun: Je n'ai aucune idée. Aucun memiliki bentuk feminin aucune. Kalau kata benda hadir sesudahnya, gunakan bentuk artikel: aucune question, aucun livre.",
+    "Ne ... ni ... ni ... berarti baik ... maupun bukan ...: Je n'aime ni le café ni le thé. Pas tidak digunakan bersamaan dengan ni ... ni.",
+    "Ne ... que berarti hanya atau cuma. Ini bukan negasi penuh: Je ne mange que des légumes. Artinya saya hanya makan sayuran.",
+    "Dalam bahasa Prancis lisan, ne sering dihilangkan: Je sais pas, J'ai rien. Namun dalam tulisan formal dan ujian, pertahankan ne untuk tata bahasa yang lengkap.",
+    "Pada infinitif, ne dan unsur negatif dapat diletakkan bersama sebelum infinitif: Ne pas toucher; Ne jamais manger ici; Ne rien dire.",
+    "Pada passé composé, letakkan negasi mengelilingi kata kerja bantu: Elle n'a jamais voyagé. Elle n'a rien acheté. Elle ne s'est plus plainte.",
+    "Untuk menjawab pertanyaan negatif, jangan hanya menerjemahkan jawaban. Non, je ne vais pas; Si, je vais, apabila Si membantah pertanyaan negatif."
+  ],
+  "vocabulary": [
+    { "fr": "Je ne sais pas", "id": "Saya tidak tahu" },
+    { "fr": "Elle n'aime pas", "id": "Dia perempuan tidak suka" },
+    { "fr": "Nous ne travaillons pas", "id": "Kami tidak bekerja" },
+    { "fr": "Il n'habite pas ici", "id": "Dia tidak tinggal di sini" },
+    { "fr": "Pas maintenant", "id": "Tidak sekarang" },
+    { "fr": "Jamais", "id": "Tidak pernah" },
+    { "fr": "Rien", "id": "Tidak ada apa pun" },
+    { "fr": "Personne", "id": "Tidak ada siapa pun" },
+    { "fr": "Plus", "id": "Tidak lagi" },
+    { "fr": "Aucun / aucune", "id": "Tidak satu pun" },
+    { "fr": "Ni ... ni", "id": "Baik ... maupun" },
+    { "fr": "Ne ... que", "id": "Hanya / cuma" }
+  ],
+  "quiz": [
+    { "question": "Bentuk negatif dari \"Je parle\"?", "options": ["Je ne parle pas", "Je pas parle", "Ne je parle pas"], "answer": 0 },
+    { "question": "Arti \"Je ne sais pas\"?", "options": ["Saya tidak tahu", "Saya tahu", "Saya lupa"], "answer": 0 },
+    { "question": "Negasi dalam bahasa sehari-hari sering?", "options": ["Menghilangkan ne", "Menghilangkan pas", "Menambah du"], "answer": 0 },
+    { "question": "Arti \"Je ne voyage jamais\"?", "options": ["Saya selalu bepergian", "Saya tidak pernah bepergian", "Saya baru bepergian"], "answer": 1 },
+    { "question": "Bentuk negatif yang tepat untuk \"tidak ada siapa pun\"?", "options": ["Je ne vois personne", "Je ne vois pas personne", "Je personne vois"], "answer": 0 },
+    { "question": "Arti \"Je ne mange que des légumes\"?", "options": ["Saya tidak makan sayuran", "Saya hanya makan sayuran", "Saya makan semua sayuran"], "answer": 1 },
+    { "question": "Pola untuk tidak lagi?", "options": ["ne ... plus", "ne ... jamais", "ne ... rien"], "answer": 0 }
+  ]
+}

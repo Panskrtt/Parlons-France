@@ -1,0 +1,22 @@
+{
+  "title": "Les articles (Artikel dan kata benda)",
+  "grammar": [
+    "Le untuk kata benda maskulin tunggal: le livre.",
+    "La untuk kata benda feminin tunggal: la maison.",
+    "Les untuk bentuk jamak: les livres, les maisons.",
+    "Artikel tak tentu: un (maskulin), une (feminin), des (jamak)."
+  ],
+  "vocabulary": [
+    { "fr": "Un livre", "id": "Sebuah buku" },
+    { "fr": "Une table", "id": "Sebuah meja" },
+    { "fr": "Le stylo", "id": "Pulpen" },
+    { "fr": "La fenêtre", "id": "Jendela" },
+    { "fr": "Les élèves", "id": "Para murid" },
+    { "fr": "Des amis", "id": "Teman-teman" }
+  ],
+  "quiz": [
+    { "question": "Artikel untuk \"livre\"?", "options": ["la", "le", "les"], "answer": 1 },
+    { "question": "Bentuk jamak dari \"une maison\"?", "options": ["le maisons", "des maisons", "la maison"], "answer": 1 },
+    { "question": "Artikel tak tentu maskulin?", "options": ["une", "un", "des"], "answer": 1 }
+  ]
+}

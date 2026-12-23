@@ -1,0 +1,22 @@
+{
+  "title": "Être et avoir (Menjadi dan memiliki)",
+  "grammar": [
+    "Être: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+    "Avoir: j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.",
+    "Être dipakai untuk identitas atau keadaan: Je suis étudiant.",
+    "Avoir dipakai untuk kepemilikan atau usia: J'ai vingt ans."
+  ],
+  "vocabulary": [
+    { "fr": "Je suis", "id": "Saya adalah" },
+    { "fr": "Tu es", "id": "Kamu adalah" },
+    { "fr": "J'ai", "id": "Saya punya" },
+    { "fr": "Nous avons", "id": "Kami punya" },
+    { "fr": "Elle est", "id": "Dia perempuan adalah" },
+    { "fr": "Ils ont", "id": "Mereka punya" }
+  ],
+  "quiz": [
+    { "question": "Bentuk \"je\" dari être?", "options": ["suis", "es", "sommes"], "answer": 0 },
+    { "question": "Bentuk \"nous\" dari avoir?", "options": ["avons", "avez", "ont"], "answer": 0 },
+    { "question": "Kalimat untuk menyebut usia?", "options": ["J'ai 20 ans", "Je suis 20 ans", "J'habite 20 ans"], "answer": 0 }
+  ]
+}

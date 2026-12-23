@@ -1,0 +1,27 @@
+{
+  "title": "Le complément d'objet direct (COD)",
+  "grammar": [
+    "COD adalah objek langsung yang menjawab pertanyaan quoi? atau qui? tanpa preposisi.",
+    "Contoh: Je regarde le film. Je regarde quoi ? Le film. Jadi le film adalah COD.",
+    "Pronoms COD menggantikan benda langsung: me, te, le/la, nous, vous, les.",
+    "Posisi pronoun: sebelum kata kerja dalam présent dan infinitif. Je le regarde. Nous allons les acheter.",
+    "Jika ada passé composé, COD yang diletakkan sebelum être/avoir dapat memengaruhi kesesuaian participe passé: J'ai acheté la robe → Je l'ai achetée.",
+    "Negasi mengapit seluruh struktur verb: Je ne le regarde pas / Nous ne les avons pas vus."
+  ],
+  "vocabulary": [
+    { "fr": "me / m'", "id": "Saya sebagai objek langsung" },
+    { "fr": "te / t'", "id": "Kamu sebagai objek langsung" },
+    { "fr": "le / l'", "id": "Dia/laki-laki atau benda maskulin" },
+    { "fr": "la / l'", "id": "Dia/perempuan atau benda feminin" },
+    { "fr": "nous", "id": "Kami sebagai objek langsung" },
+    { "fr": "vous / les", "id": "Anda atau mereka sebagai objek langsung" }
+  ],
+  "quiz": [
+    { "question": "Pertanyaan untuk menemukan COD?", "options": ["À qui ?", "Quoi ? atau qui ?", "Où ?"], "answer": 1 },
+    { "question": "Pronoun COD untuk \"le livre\"?", "options": ["le", "lui", "les"], "answer": 0 },
+    { "question": "Bentuk yang benar: Je regarde la voiture.", "options": ["Je la regarde", "Je lui regarde", "Je les regarde"], "answer": 0 },
+    { "question": "Posisi me dalam kalimat négatif?", "options": ["Je ne me regarde pas", "Je me ne regarde pas", "Je regarde ne me pas"], "answer": 0 },
+    { "question": "Bentuk COD untuk jamak: les fleurs?", "options": ["le", "la", "les"], "answer": 2 },
+    { "question": "Je vois Marie. Ubah objeknya menjadi pronoun.", "options": ["Je la vois", "Je lui vois", "Je les vois"], "answer": 0 }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Le complément d'objet indirect (COI)",
+  "grammar": [
+    "COI adalah objek tidak langsung yang biasanya dijawab oleh à qui? atau à quoi?.",
+    "Contoh: Je parle à Marie. Je parle à qui ? À Marie. Maka à Marie adalah COI.",
+    "Pronoms COI: me, te, lui, nous, vous, leur.",
+    "COI tidak mengganti kata benda dengan être atau avoir. Je parle à Paul → Je lui parle.",
+    "Posisi pronoun COI sebelum kata kerja: Je lui téléphone. Nous vous écrivons.",
+    "Pada futur proche dan infinitif, pronoun biasanya tetap berada sebelum infinitif: Je vais lui parler. / Je ne vais pas lui parler.",
+    "Bedakan COD dan COI: voir quelqu'un = COD (voir Marie → la voir); parler à quelqu'un = COI (parler à Marie → lui parler)."
+  ],
+  "vocabulary": [
+    { "fr": "me / m'", "id": "Kepada saya" },
+    { "fr": "te / t'", "id": "Kepada kamu" },
+    { "fr": "lui", "id": "Kepada dia laki-laki/perempuan" },
+    { "fr": "nous", "id": "Kepada kami" },
+    { "fr": "vous", "id": "Kepada Anda" },
+    { "fr": "leur", "id": "Kepada mereka" }
+  ],
+  "quiz": [
+    { "question": "Pertanyaan untuk menemukan COI?", "options": ["À qui ? atau à quoi ?", "Qui ?", "Où ?"], "answer": 0 },
+    { "question": "Pronoun COI untuk \"à Marie\"?", "options": ["la", "lui", "les"], "answer": 1 },
+    { "question": "Ubah: Je parle à mes amis.", "options": ["Je les parle", "Je leur parle", "Je lui parle"], "answer": 1 },
+    { "question": "Posisi yang benar untuk \"Je téléphone à Paul\"?", "options": ["Je lui téléphone", "Je le téléphone", "Je leur téléphone"], "answer": 0 },
+    { "question": "Futur proche yang benar?", "options": ["Je vais lui parler", "Je vais parler lui", "Je lui vais parler"], "answer": 0 },
+    { "question": "Bedakan: je vois Paul (COD). Bentuk pronoun?", "options": ["Je lui vois", "Je le vois", "Je les vois"], "answer": 1 }
+  ]
+}

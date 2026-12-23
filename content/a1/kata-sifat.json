@@ -1,0 +1,22 @@
+{
+  "title": "Les adjectifs (Kata sifat)",
+  "grammar": [
+    "Dalam bahasa Prancis, kata sifat umumnya mengikuti kata benda: une maison blanche.",
+    "Beau, nouveau, petit, grand, dan joli sering ditempatkan sebelum kata benda.",
+    "Feminin tunggal: petit → petite. Jamak maskulin: petits. Jamak feminin: petites.",
+    "Pola ini membantu menggambarkan orang, benda, dan tempat."
+  ],
+  "vocabulary": [
+    { "fr": "Grand / grande", "id": "Besar / tinggi" },
+    { "fr": "Petit / petite", "id": "Kecil / pendek" },
+    { "fr": "Joli / jolie", "id": "Cantik" },
+    { "fr": "Noir / noire", "id": "Hitam" },
+    { "fr": "Rouge", "id": "Merah" },
+    { "fr": "Nouveau / nouvelle", "id": "Baru" }
+  ],
+  "quiz": [
+    { "question": "Bentuk feminin dari \"petit\"?", "options": ["petite", "petites", "petiti"], "answer": 0 },
+    { "question": "Arti \"une jolie maison\"?", "options": ["Rumah baru", "Rumah cantik", "Rumah besar"], "answer": 1 },
+    { "question": "Bentuk jamak maskulin dari \"grand\"?", "options": ["grandes", "grands", "grande"], "answer": 1 }
+  ]
+}

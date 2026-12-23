@@ -1,0 +1,26 @@
+{
+  "title": "Le futur simple (Rencana masa depan)",
+  "grammar": [
+    "Futur simple dipakai untuk peristiwa di masa depan, ramalan, janji, atau rencana yang terasa lebih formal daripada futur proche.",
+    "Untuk kata kerja -er dan -ir, bentuk masa depan sering dibentuk dari infinitif. Tambahkan akhir: -ai, -as, -a, -ons, -ez, -ont.",
+    "Parler → je parlerai, tu parleras, il parlera, nous parlerons, vous parlerez, ils parleront.",
+    "Verba tak beraturan memiliki akar khusus: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-. Akhirannya tetap sama.",
+    "Bandingkan: Je vais étudier ce soir berarti saya akan belajar malam ini, sedangkan J'étudierai bientôt berarti saya akan belajar nanti.",
+    "Gunakan penanda waktu seperti demain, plus tard, la semaine prochaine, dans deux jours, atau bientôt."
+  ],
+  "vocabulary": [
+    { "fr": "Je parlerai", "id": "Saya akan berbicara" },
+    { "fr": "Nous finirons", "id": "Kami akan selesai" },
+    { "fr": "Tu seras", "id": "Kamu akan menjadi" },
+    { "fr": "Il fera beau", "id": "Cuaca akan bagus" },
+    { "fr": "Vous viendrez", "id": "Anda akan datang" },
+    { "fr": "La semaine prochaine", "id": "Pekan depan" }
+  ],
+  "quiz": [
+    { "question": "Futur simple ditambah setelah akar dengan?", "options": ["-ai, -as, -a, -ons, -ez, -ont", "-ais, -ais, -ait, -ions, -iez, -aient", "-e, -es, -e, -ons, -ez, -ent"], "answer": 0 },
+    { "question": "Bentuk je untuk parler?", "options": ["je parle", "je parlerai", "je vais parler"], "answer": 1 },
+    { "question": "Akar futur simple untuk être?", "options": ["ser-", "serai-", "ét-"], "answer": 0 },
+    { "question": "Arti \"Nous finirons demain\"?", "options": ["Kami sudah selesai kemarin", "Kami akan selesai besok", "Kami sedang selesai"], "answer": 1 },
+    { "question": "Manakah kata penanda masa depan?", "options": ["hier", "demain", "avant"], "answer": 1 }
+  ]
+}

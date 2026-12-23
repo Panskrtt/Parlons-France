@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// userId ditambahkan setelah fitur login dibuat
+model Attempt {
+  id        String   @id @default(cuid())
+  level     String
+  lesson    String
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+}

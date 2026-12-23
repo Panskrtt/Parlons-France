@@ -1,0 +1,22 @@
+{
+  "title": "Les salutations (Salam dan sapaan)",
+  "grammar": [
+    "Pakai tu untuk teman dan keluarga. Pakai vous untuk orang yang belum akrab, orang yang dihormati, atau lebih dari satu orang.",
+    "Untuk menyebut nama: Je m'appelle … (Nama saya …).",
+    "Jawaban sederhana untuk menanyakan kabar: Ça va bien, merci (Baik, terima kasih).",
+    "Contoh percakapan: — Bonjour! — Bonjour, comment ça va?"
+  ],
+  "vocabulary": [
+    { "fr": "Bonjour", "id": "Halo / selamat pagi atau siang" },
+    { "fr": "Bonsoir", "id": "Selamat sore atau malam" },
+    { "fr": "Salut", "id": "Hai (santai)" },
+    { "fr": "Au revoir", "id": "Sampai jumpa" },
+    { "fr": "Merci", "id": "Terima kasih" },
+    { "fr": "Comment ça va ?", "id": "Apa kabar?" }
+  ],
+  "quiz": [
+    { "question": "Sapaan santai ke teman?", "options": ["Salut", "Bonsoir", "Au revoir"], "answer": 0 },
+    { "question": "Arti \"Au revoir\"?", "options": ["Terima kasih", "Sampai jumpa", "Apa kabar"], "answer": 1 },
+    { "question": "Kata ganti untuk dosen yang baru dikenal?", "options": ["tu", "je", "vous"], "answer": 2 }
+  ]
+}

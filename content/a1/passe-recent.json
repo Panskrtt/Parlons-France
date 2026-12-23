@@ -1,0 +1,24 @@
+{
+  "title": "Le passé récent (Baru saja terjadi)",
+  "grammar": [
+    "Passé récent dipakai untuk kejadian yang baru saja selesai. Rumus: venir (konjugasi présent) + de + infinitif.",
+    "Je viens de manger = Saya baru saja makan.",
+    "Nous venons d'arriver = Kami baru saja tiba.",
+    "Negasi: Je ne viens pas de manger. Perhatikan ne sebelum venir dan pas sesudahnya.",
+    "Passé récent fokus pada waktu dekat. Passé composé dan imparfait menjelaskan kejadian lampau dengan cara yang lebih luas."
+  ],
+  "vocabulary": [
+    { "fr": "Je viens de", "id": "Saya baru saja" },
+    { "fr": "Tu viens de", "id": "Kamu baru saja" },
+    { "fr": "Il vient de", "id": "Dia baru saja" },
+    { "fr": "Nous venons de", "id": "Kami baru saja" },
+    { "fr": "Vous venez de", "id": "Anda baru saja" },
+    { "fr": "Ils viennent de", "id": "Mereka baru saja" }
+  ],
+  "quiz": [
+    { "question": "Rumus passé récent?", "options": ["venir + de + infinitif", "aller + infinitif", "être + participe passé"], "answer": 0 },
+    { "question": "Arti \"Je viens de finir\"?", "options": ["Saya baru saja selesai", "Saya akan selesai", "Saya sedang selesai"], "answer": 0 },
+    { "question": "Bentuk nous?", "options": ["nous venons", "nous venons de", "nous venez"], "answer": 1 },
+    { "question": "Negasi yang benar?", "options": ["Je ne viens pas de sortir", "Je viens ne pas de sortir", "Je ne venir pas de sortir"], "answer": 0 }
+  ]
+}

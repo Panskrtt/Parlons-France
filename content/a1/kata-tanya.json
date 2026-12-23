@@ -1,0 +1,22 @@
+{
+  "title": "Poser des questions (Mengajukan pertanyaan)",
+  "grammar": [
+    "Qui = siapa, quoi = apa, où = di mana, quand = kapan.",
+    "Pourquoi = mengapa, combien = berapa.",
+    "Pertanyaan formal: Inversi: Où habitez-vous?",
+    "Pertanyaan percakapan: Est-ce que vous habitez ici?"
+  ],
+  "vocabulary": [
+    { "fr": "Qui est-ce ?", "id": "Siapa itu?" },
+    { "fr": "Qu'est-ce que c'est ?", "id": "Apa ini?" },
+    { "fr": "Où allez-vous ?", "id": "Anda mau ke mana?" },
+    { "fr": "Quand ?", "id": "Kapan?" },
+    { "fr": "Pourquoi ?", "id": "Mengapa?" },
+    { "fr": "Combien ?", "id": "Berapa?" }
+  ],
+  "quiz": [
+    { "question": "Kata tanya untuk \"di mana\"?", "options": ["Quand", "Où", "Qui"], "answer": 1 },
+    { "question": "\"Pourquoi\" artinya?", "options": ["Siapa", "Mengapa", "Berapa"], "answer": 1 },
+    { "question": "Bentuk pertanyaan sopan untuk Est-ce que?", "options": ["Vous habitez ici ?", "Habitez-vous ici ?", "Keduanya bisa"], "answer": 2 }
+  ]
+}

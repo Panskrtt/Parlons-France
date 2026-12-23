@@ -1,0 +1,22 @@
+{
+  "title": "Le temps (Hari, bulan, dan musim)",
+  "grammar": [
+    "Hari: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
+    "Bulan diawali le: le mois de janvier.",
+    "Empat musim: le printemps, l'été, l'automne, l'hiver.",
+    "Aujourd'hui = hari ini, demain = besok, hier = kemarin."
+  ],
+  "vocabulary": [
+    { "fr": "Aujourd'hui", "id": "Hari ini" },
+    { "fr": "Demain", "id": "Besok" },
+    { "fr": "Hier", "id": "Kemarin" },
+    { "fr": "Le printemps", "id": "Musim semi" },
+    { "fr": "L'été", "id": "Musim panas" },
+    { "fr": "En hiver", "id": "Di musim dingin" }
+  ],
+  "quiz": [
+    { "question": "Arti \"demain\"?", "options": ["Kemarin", "Besok", "Hari ini"], "answer": 1 },
+    { "question": "Nama hari Senin?", "options": ["lundi", "mardi", "samedi"], "answer": 0 },
+    { "question": "Arti \"l'hiver\"?", "options": ["Musim panas", "Musim dingin", "Musim gugur"], "answer": 1 }
+  ]
+}

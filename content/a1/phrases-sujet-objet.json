@@ -1,0 +1,36 @@
+{
+  "title": "Construire une phrase complexe (Menyusun kalimat kompleks)",
+  "grammar": [
+    "Kalimat kompleks menggabungkan klausa utama dan klausa pelengkap.",
+    "Relatif qui memperkenalkan subjek klausa kedua: C'est la femme qui travaille ici.",
+    "Relatif que memperkenalkan objek klausa kedua: C'est le livre que je cherche.",
+    "Dont menggantikan unsur yang berhubungan dengan de: Voici l'appartement dont je rêve.",
+    "Où berfungsi untuk tempat atau waktu: La ville où je suis né. Le jour où nous sommes partis.",
+    "Ce qui adalah subjek yang tidak jelas identitasnya: Je ne sais pas ce qui arrive.",
+    "Ce que adalah objek yang tidak jelas identitasnya: Dis-moi ce que tu veux.",
+    "Kalimat sebab memakai parce que atau comme: Je reste parce que je suis fatigué.",
+    "Kalimat akibat memakai donc atau alors: Il pleut, donc je prends mon parapluie.",
+    "Kalimat tujuan memakai pour + infinitif: Je travaille pour gagner ma vie.",
+    "Kalimat syarat memakai si: Si tu viens, je serai heureux.",
+    "Pelajari urutan: cari klausa utama, tentukan klausa kedua, lalu pilih penghubung berdasarkan fungsi."
+  ],
+  "vocabulary": [
+    { "fr": "Qui", "id": "yang (subjek)" },
+    { "fr": "Que", "id": "yang (objek)" },
+    { "fr": "Dont", "id": "yang berhubungan dengan de" },
+    { "fr": "Où", "id": "di mana/kapan" },
+    { "fr": "Parce que", "id": "karena" },
+    { "fr": "Donc", "id": "jadi/maka" },
+    { "fr": "Pour", "id": "untuk" },
+    { "fr": "Si", "id": "jika" },
+    { "fr": "Ce qui", "id": "hal yang" },
+    { "fr": "Ce que", "id": "hal yang sebagai objek" }
+  ],
+  "quiz": [
+    { "question": "Pronom untuk subjek relatif?", "options": ["qui", "que", "où"], "answer": 0 },
+    { "question": "Pronom untuk objek relatif?", "options": ["qui", "que", "où"], "answer": 1 },
+    { "question": "Hubungan dengan de sering memakai?", "options": ["dont", "où", "qui"], "answer": 0 },
+    { "question": "Untuk sebab?", "options": ["parce que", "pour", "si"], "answer": 0 },
+    { "question": "Untuk akibat?", "options": ["donc", "qui", "dont"], "answer": 0 }
+  ]
+}

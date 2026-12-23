@@ -1,0 +1,26 @@
+{
+  "title": "Révision finale A1 (Ulangan lengkap)",
+  "grammar": [
+    "Ulangan A2 menggabungkan masa lalu, masa depan, permintaan sopan, objek kalimat, dan penghubung.",
+    "Gunakan passé composé untuk aksi utama yang selesai, imparfait untuk latar atau kebiasaan, dan passé récent untuk kejadian yang baru saja terjadi.",
+    "Gunakan futur proche untuk rencana dekat, futur simple untuk ramalan atau masa depan formal, dan conditionnel untuk kemungkinan atau permintaan sopan.",
+    "COD menjawab quoi/qui langsung. COI menjawab à qui/à quoi. Relatif qui/que menghubungkan dua gagasan.",
+    "Dalam percakapan, gunakan y untuk tempat atau à + ide dan en untuk de + benda atau kuantitas.",
+    "Pelajari bukan sebagai daftar aturan terpisah, tetapi sebagai rangkaian: latar → aksi → objek → rencana → penilaian."
+  ],
+  "vocabulary": [
+    { "fr": "Quand j'étais...", "id": "Ketika saya dahulu..." },
+    { "fr": "Je vais + infinitif", "id": "Saya akan..." },
+    { "fr": "Je voudrais", "id": "Saya ingin dengan sopan" },
+    { "fr": "que / qui", "id": "yang" },
+    { "fr": "J'y vais / J'en prends", "id": "Saya pergi ke sana / mengambil sebagian" },
+    { "fr": "plus ... que", "id": "lebih ... daripada" }
+  ],
+  "quiz": [
+    { "question": "Untuk rencana yang akan segera terjadi?", "options": ["futur proche", "imparfait", "passé composé"], "answer": 0 },
+    { "question": "Untuk permintaan sopan?", "options": ["conditionnel", "impératif", "futur simple"], "answer": 0 },
+    { "question": "COD untuk les livres?", "options": ["les", "leur", "lui"], "answer": 0 },
+    { "question": "Pronom untuk à Paris?", "options": ["y", "en", "dont"], "answer": 0 },
+    { "question": "Lebih tinggi daripada?", "options": ["plus grand que", "meilleur que", "aussi grand"], "answer": 0 }
+  ]
+}

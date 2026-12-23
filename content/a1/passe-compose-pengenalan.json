@@ -1,0 +1,22 @@
+{
+  "title": "Passé composé (Pengenalan masa lampau)",
+  "grammar": [
+    "Passé composé dipakai untuk aksi yang selesai di masa lampau.",
+    "Struktur umum: avoir atau être sebagai kata kerja bantu + participe passé.",
+    "Parler -> j'ai parlé; manger -> j'ai mangé.",
+    "Kata kerja gerak seperti aller, venir, arriver memakai être: je suis allé(e), je suis arrivé(e)."
+  ],
+  "vocabulary": [
+    { "fr": "J'ai mangé", "id": "Saya sudah makan" },
+    { "fr": "J'ai parlé", "id": "Saya sudah berbicara" },
+    { "fr": "Elle est arrivée", "id": "Dia sudah tiba" },
+    { "fr": "Nous sommes partis", "id": "Kami sudah berangkat" },
+    { "fr": "Hier", "id": "Kemarin" },
+    { "fr": "La semaine dernière", "id": "Pekan lalu" }
+  ],
+  "quiz": [
+    { "question": "Bentuk passé composé dari \"je mange\"?", "options": ["je mangeais", "j'ai mangé", "je vais manger"], "answer": 1 },
+    { "question": "Kata bantu untuk \"arriver\"?", "options": ["avoir", "être", "faire"], "answer": 1 },
+    { "question": "Arti \"Hier\"?", "options": ["Hari ini", "Kemarin", "Besok"], "answer": 1 }
+  ]
+}

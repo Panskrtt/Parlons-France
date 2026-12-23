@@ -1,0 +1,30 @@
+{
+  "title": "Hypothèses avec si (Kondisi dan pengandaian)",
+  "grammar": [
+    "Si berarti jika. Struktur bervariasi tergantung seberapa mungkin situasi itu terjadi.",
+    "Kemungkinan sekarang atau masa depan: si + présent, hasil + présent/futur/impératif. Si tu viens, je suis heureux.",
+    "Hipotesis masa depan: Si il pleut demain, nous resterons à la maison.",
+    "Situasi yang kurang mungkin atau hipotetis: si + imparfait, hasil + conditionnel présent.",
+    "Contoh: Si j'avais assez d'argent, je voyagerais. Jika saya punya cukup uang, saya akan bepergian.",
+    "Penyesalan lampau: si + plus-que-parfait, hasil + conditionnel passé.",
+    "Contoh: Si j'avais su, je ne serais pas venu.",
+    "Jangan memakai would pada si-clause. Dalam bahasa Prancis, would tidak muncul langsung sesudah si.",
+    "Pourque dan afinque berbeda makna meskipun keduanya menyatakan tujuan.",
+    "Gabungkan dengan rencana dan negasi untuk membuat kalimat yang lebih natural."
+  ],
+  "vocabulary": [
+    { "fr": "Si", "id": "jika" },
+    { "fr": "Si j'étais...", "id": "Jika saya adalah..." },
+    { "fr": "Si j'avais...", "id": "Jika saya memiliki..." },
+    { "fr": "Sinon", "id": "jika tidak" },
+    { "fr": "À moins que", "id": "kecuali jika" },
+    { "fr": "Même si", "id": "bahkan jika" },
+    { "fr": "Je voyagerais", "id": "Saya akan bepergian" },
+    { "fr": "Je serais venu", "id": "Saya akan sudah datang" }
+  ],
+  "quiz": [
+    { "question": "Struktur hipotetis masa kini?", "options": ["si + imparfait + conditionnel", "si + présent + futur", "si + futur + futur"], "answer": 0 },
+    { "question": "Kalimat yang benar?", "options": ["Si j'avais le temps, je viendrais", "Si j'aurais le temps, je viendrais", "Si j'ai le temps, je viendrais"], "answer": 0 },
+    { "question": "Arti \"même si\"?", "options": ["bahkan jika", "karena", "sebelum"], "answer": 0 }
+  ]
+}

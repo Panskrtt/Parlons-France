@@ -1,0 +1,22 @@
+{
+  "title": "Parler facilement (Percakapan praktis)",
+  "grammar": [
+    "Excusez-moi = permisi; pardonnez-moi = maafkan saya.",
+    "Je ne comprends pas = Saya tidak mengerti.",
+    "Pouvez-vous répéter ? = Bisakah Anda mengulang?",
+    "Plus lentement, s'il vous plaît = Lebih pelan, tolong."
+  ],
+  "vocabulary": [
+    { "fr": "Je ne comprends pas", "id": "Saya tidak mengerti" },
+    { "fr": "Pouvez-vous répéter ?", "id": "Bisakah Anda mengulang?" },
+    { "fr": "Excusez-moi", "id": "Permisi" },
+    { "fr": "Je suis désolé", "id": "Saya minta maaf" },
+    { "fr": "De rien", "id": "Sama-sama" },
+    { "fr": "À bientôt", "id": "Sampai nanti" }
+  ],
+  "quiz": [
+    { "question": "Ungkapan untuk tidak mengerti?", "options": ["Je comprends", "Je ne comprends pas", "Je sais"], "answer": 1 },
+    { "question": "Permintaan untuk mengulang?", "options": ["Pouvez-vous répéter ?", "À bientôt", "C'est combien ?"], "answer": 0 },
+    { "question": "Arti \"De rien\"?", "options": ["Sama-sama", "Permisi", "Maaf"], "answer": 0 }
+  ]
+}

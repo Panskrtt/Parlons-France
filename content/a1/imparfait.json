@@ -1,0 +1,24 @@
+{
+  "title": "L'imparfait (Deskripsi dan kebiasaan lampau)",
+  "grammar": [
+    "Imparfait menggambarkan kebiasaan, keadaan, atau latar belakang di masa lampau.",
+    "Rumus: ambil bentuk nous present tanpa -ons, lalu tambah -ais, -ais, -ait, -ions, -iez, -aient.",
+    "Parler: nous parlons → parl + -ais: je parlais, tu parlais, il parlait, nous parlions.",
+    "Être adalah pengecualian: j'étais, tu étais, il était, nous étions.",
+    "Kombinasi umum: quand il pleuvait, je lisais. Passé composé menjelaskan aksi utama; imparfait menjelaskan latar atau kebiasaan."
+  ],
+  "vocabulary": [
+    { "fr": "Quand j'étais enfant", "id": "Saat saya masih anak-anak" },
+    { "fr": "Tous les jours", "id": "Setiap hari" },
+    { "fr": "D'habitude", "id": "Biasanya" },
+    { "fr": "Il faisait beau", "id": "Cuaca bagus" },
+    { "fr": "Je lisais", "id": "Saya dulu membaca" },
+    { "fr": "Nous habitions", "id": "Kami dulu tinggal" }
+  ],
+  "quiz": [
+    { "question": "Fungsi utama imparfait?", "options": ["Deskripsi dan kebiasaan lampau", "Rencana masa depan", "Perintah"], "answer": 0 },
+    { "question": "Bentuk je untuk être?", "options": ["j'étais", "j'ai été", "je suis"], "answer": 0 },
+    { "question": "Akiran nous untuk imparfait?", "options": ["-ons", "-ions", "-aient"], "answer": 1 },
+    { "question": "Kalimat paling tepat untuk kebiasaan?", "options": ["Je jouais au parc tous les jours", "Je vais jouer au parc", "J'ai joué une fois"], "answer": 0 }
+  ]
+}

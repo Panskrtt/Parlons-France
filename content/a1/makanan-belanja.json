@@ -1,0 +1,22 @@
+{
+  "title": "Faire les courses (Makanan dan belanja)",
+  "grammar": [
+    "Untuk makanan tak terhitung: du, de la, de l'.",
+    "Untuk jumlah: un kilo de, une bouteille de, une part de.",
+    "Au marché = di pasar; à la boulangerie = di toko roti.",
+    "Combien ça coûte ? = Berapa harganya?"
+  ],
+  "vocabulary": [
+    { "fr": "Du pain", "id": "Roti" },
+    { "fr": "Du lait", "id": "Susu" },
+    { "fr": "Des fruits", "id": "Buah-buahan" },
+    { "fr": "Un kilo de pommes", "id": "Satu kilo apel" },
+    { "fr": "Je voudrais", "id": "Saya ingin" },
+    { "fr": "C'est combien ?", "id": "Berapa harganya?" }
+  ],
+  "quiz": [
+    { "question": "Artikel untuk lait?", "options": ["du", "de la", "des"], "answer": 0 },
+    { "question": "Arti \"un kilo de pommes\"?", "options": ["Satu apel", "Satu kilo apel", "Sepiring apel"], "answer": 1 },
+    { "question": "Tempat membeli roti?", "options": ["la boulangerie", "la gare", "la chambre"], "answer": 0 }
+  ]
+}

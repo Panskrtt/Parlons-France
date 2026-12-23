@@ -1,0 +1,22 @@
+{
+  "title": "L'alphabet (Abjad dan pelafalan)",
+  "grammar": [
+    "Alfabet Prancis terdiri atas 26 huruf, dari A sampai Z.",
+    "Tanda aksen mengubah bunyi atau membantu membedakan kata: é, è, ê, ç.",
+    "Sebagian huruf akhir sering tidak dibaca, misalnya dalam bonjour dan petit.",
+    "Latih pelafalan pelan: b, d, f, g, p, t, v."
+  ],
+  "vocabulary": [
+    { "fr": "Une lettre", "id": "Satu huruf" },
+    { "fr": "Écouter", "id": "Mendengar" },
+    { "fr": "Répéter", "id": "Mengulang" },
+    { "fr": "Plus lentement", "id": "Lebih pelan" },
+    { "fr": "Comment ça s'écrit ?", "id": "Bagaimana cara mengejanya?" },
+    { "fr": "Comment on prononce ?", "id": "Bagaimana cara mengucapkannya?" }
+  ],
+  "quiz": [
+    { "question": "Berapa jumlah huruf alfabet Prancis?", "options": ["26", "20", "30"], "answer": 0 },
+    { "question": "Apa arti \"Répéter\"?", "options": ["Mengulang", "Menulis", "Membaca"], "answer": 0 },
+    { "question": "Pertanyaan untuk mengeja sebuah kata?", "options": ["Comment ça s'écrit ?", "Pourquoi ?", "Où ?" ], "answer": 0 }
+  ]
+}
