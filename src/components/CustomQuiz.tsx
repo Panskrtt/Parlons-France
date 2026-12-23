@@ -18,14 +18,8 @@ const difficultyOptions: {
   { id: "hard", label: "Hard", description: "Combined rules & analysis" },
 ];
 
-const easyTopics = ["alphabet", "articles", "numbers", "family", "everyday"];
-const hardTopics = ["passe-compose", "cod", "coi", "imparfait", "futur-simple", "conditionnel", "relatifs", "y-en", "comparaison"];
-
 function getQuestionDifficulty(question: typeof customQuestions[number]): QuizDifficulty {
-  if (question.difficulty) return question.difficulty;
-  if (hardTopics.includes(question.topic)) return "hard";
-  if (easyTopics.includes(question.topic) && (question.type ?? "choice") === "choice") return "easy";
-  return "medium";
+  return question.difficulty ?? "medium";
 }
 
 export default function CustomQuiz() {

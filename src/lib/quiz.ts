@@ -36,7 +36,7 @@ export const quizTopics = [
   { id: "comparaison", label: "Comparisons", description: "plus, moins, aussi, le plus" },
 ] as const;
 
-export const customQuestions: QuizQuestion[] = [
+const questionBank: QuizQuestion[] = [
   { topic: "alphabet", question: "Huruf pertama alfabet Prancis?", options: ["B", "A", "C"], answer: 1, explanation: "A adalah huruf pertama alfabet Prancis." },
   { topic: "alphabet", question: "Bagaimana bunyi \"bonjour\" secara umum?", options: ["bohn-zhoor", "bon-jur", "bangor"], answer: 0, explanation: "Pelafalan dekatnya: /bohn-zhur/, dengan bunyi \"r\" Prancis." },
   { topic: "alphabet", question: "Tanda aksen \"é\" memiliki bunyi?", options: ["É tertutup", "É terbuka", "É bisu"], answer: 0, explanation: "É umumnya dibaca sebagai vokal tertutup: /e/." },
@@ -178,3 +178,47 @@ export const customQuestions: QuizQuestion[] = [
   { topic: "cod", type: "fill", question: "Kalimat sulit: Je vois Sophie et Marie, je ___ vois.", answer: "les", explanation: "Sophie et Marie adalah objek langsung jamak feminin, memakai les." },
   { topic: "coi", type: "fill", question: "Kalimat sulit: J'ai écrit à mes parents, je ___ ai écrit.", answer: "leur", explanation: "Mes parents adalah COI jamak, sehingga memakai leur." },
 ];
+
+const difficultyLevels: NonNullable<QuizQuestion["difficulty"]>[] = ["easy", "medium", "hard"];
+
+function getComplexity(question: QuizQuestion) {
+  const typeWeight = {
+    choice: 0,
+    fill: 1,
+    associate: 2,
+    sequence: 2,
+  }[question.type ?? "choice"];
+  const optionLength = question.options?.join(" ").length ?? 0;
+  const pairLength = question.pairs?.reduce((total, pair) => total + pair.left.length + pair.right.length, 0) ?? 0;
+  return typeWeight + question.question.length / 80 + question.explanation.length / 160
+    + (optionLength + pairLength) / 240;
+}
+
+function assignTopicDifficulties(questions: QuizQuestion[]): QuizQuestion[] {
+  const byTopic = new Map<string, number[]>();
+  questions.forEach((question, index) => {
+    const indexes = byTopic.get(question.topic) ?? [];
+    indexes.push(index);
+    byTopic.set(question.topic, indexes);
+  });
+
+  const assigned = [...questions];
+  for (const indexes of byTopic.values()) {
+    const ordered = [...indexes].sort((left, right) =>
+      getComplexity(questions[left]) - getComplexity(questions[right]) || left - right,
+    );
+    ordered.forEach((questionIndex, position) => {
+      const levelIndex = Math.min(
+        difficultyLevels.length - 1,
+        Math.floor(position * difficultyLevels.length / ordered.length),
+      );
+      assigned[questionIndex] = {
+        ...questions[questionIndex],
+        difficulty: difficultyLevels[levelIndex],
+      };
+    });
+  }
+  return assigned;
+}
+
+export const customQuestions = assignTopicDifficulties(questionBank);

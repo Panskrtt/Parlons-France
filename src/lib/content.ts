@@ -1,5 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { customQuestions } from "@/lib/quiz";
+import rawVocabulary from "@/lib/vocabulary-10k.json";
 
 export type Lesson = {
   title: string;
@@ -145,25 +147,79 @@ export async function getLesson(level: string, slug: string): Promise<Lesson | n
 
 export async function listVocabulary() {
   const lessons = await listLessons();
-  const vocabulary: (Lesson["vocabulary"][number] & { level: string; lesson: string; lessonTitle: string })[] = [];
+  const quizTokens = new Set<string>();
+  const quizWords = customQuestions.flatMap((question) => [
+    ...(question.options ?? []),
+    ...(question.pairs ?? []).map((pair) => pair.left),
+    ...(typeof question.answer === "string" ? [question.answer] : []),
+  ]);
+  for (const text of quizWords) {
+    const word = getSingleWord(text);
+    if (word) quizTokens.add(word.toLocaleLowerCase("fr"));
+  }
+
+  const frenchSegments = customQuestions.flatMap((question) => [
+    ...[...question.question.matchAll(/["“]([^"”]+)["”]/gu)].map((match) => match[1]),
+    ...[...question.question.matchAll(/(?:^|[:→]\s*)((?:Je|J'|Tu|Il|Elle|On|Nous|Vous|Ils|Elles|C'est)\b[^?;→]*\??)/giu)]
+      .map((match) => match[1]),
+  ]);
+  for (const text of frenchSegments) {
+    for (const match of text.matchAll(/[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+)*/gu)) {
+      const word = getSingleWord(match[0]);
+      if (word) quizTokens.add(word.toLocaleLowerCase("fr"));
+    }
+  }
+
+  const lessonWords = new Map<string, {
+    fr: string;
+    id: string;
+    level: string;
+    lesson: string;
+    lessonTitle: string;
+  }>();
 
   for (const lesson of lessons) {
     const data = await getLesson(lesson.level, lesson.slug);
     if (!data) continue;
     for (const word of data.vocabulary) {
-      vocabulary.push({
-        ...word,
-        level: lesson.level,
-        lesson: lesson.slug,
-        lessonTitle: lesson.title,
-      });
+      const frenchWord = getSingleWord(word.fr);
+      if (!frenchWord || !quizTokens.has(frenchWord.toLocaleLowerCase("fr"))) continue;
+      const key = frenchWord.toLocaleLowerCase("fr");
+      if (!lessonWords.has(key)) {
+        lessonWords.set(key, {
+          fr: frenchWord,
+          id: word.id,
+          level: lesson.level,
+          lesson: lesson.slug,
+          lessonTitle: lesson.title,
+        });
+      }
     }
   }
 
-  const unique = new Map<string, (typeof vocabulary)[number]>();
-  for (const word of vocabulary) {
-    const key = word.fr.trim().toLocaleLowerCase();
-    if (!unique.has(key)) unique.set(key, word);
+  const vocabulary = new Map(lessonWords);
+  for (const [term, meaning] of rawVocabulary) {
+    const frenchWord = getSingleWord(term);
+    if (!frenchWord) continue;
+    const key = frenchWord.toLocaleLowerCase("fr");
+    if (!quizTokens.has(key)) continue;
+    const lessonWord = lessonWords.get(key);
+    vocabulary.set(key, {
+      fr: frenchWord,
+      id: meaning,
+      level: lessonWord?.level ?? "a1",
+      lesson: lessonWord?.lesson ?? "quiz",
+      lessonTitle: lessonWord?.lessonTitle ?? "Quiz vocabulary",
+    });
   }
-  return [...unique.values()].sort((a, b) => a.fr.localeCompare(b.fr, "fr"));
+  return [...vocabulary.values()].sort((a, b) => a.fr.localeCompare(b.fr, "fr"));
+}
+
+function getSingleWord(term: string) {
+  const trimmed = term.trim();
+  if (/^[A-Z]$/u.test(trimmed)) return null;
+  const word = trimmed
+    .replace(/^(?:(?:de la|(?:le|la|les|un|une|des|du)\s+)|(?:de l|l)['’])/iu, "")
+    .replace(/[\s.,;:!?…]+$/u, "");
+  return /^[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+)*$/u.test(word) ? word : null;
 }

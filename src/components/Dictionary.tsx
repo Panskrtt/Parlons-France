@@ -61,8 +61,8 @@ export default function Dictionary({ words }: { words: DictionaryWord[] }) {
               <div>
                 <strong className="fr">{word.fr}</strong>
                 <span>{word.id}</span>
-                <a href={`/belajar/${word.level}/${word.lesson}`}>
-                  {word.level.toUpperCase()} · {word.lessonTitle}
+                <a href={word.lesson === "quiz" ? "/kuis" : `/belajar/${word.level}/${word.lesson}`}>
+                  {word.lesson === "quiz" ? "A1 · Quiz vocabulary" : `${word.level.toUpperCase()} · ${word.lessonTitle}`}
                 </a>
               </div>
             </article>

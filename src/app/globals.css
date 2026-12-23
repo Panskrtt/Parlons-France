@@ -1583,6 +1583,12 @@ main {
 .dictionary-card a:hover { text-decoration: underline; }
 
 /* Speak Button with Pulse Feedback */
+.speak-control {
+  position: relative;
+  flex: 0 0 42px;
+  width: 42px;
+}
+
 .speak-button {
   position: relative;
   flex: 0 0 42px;
@@ -1612,6 +1618,23 @@ main {
 }
 
 .speak-button svg { width: 17px; height: 17px; fill: currentColor; }
+
+.speak-status {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  color: var(--rouge);
+  font-size: 11px;
+  line-height: 1.4;
+}
 
 @keyframes speak-pulse {
   0% { box-shadow: 0 0 0 0 rgba(178, 82, 70, .45); }
