@@ -17,7 +17,7 @@ export default function Quiz({ level, lesson, questions }: Props) {
   return (
     <div className="quiz-form">
       {!finished ? (
-        <div className="quiz-question" role="group" aria-label={`Pertanyaan ${current + 1}: ${questions[current].question}`}>
+        <div className="quiz-question" role="group" aria-label={`Question ${current + 1}: ${questions[current].question}`}>
           <div className="quiz-question-title"><span>{current + 1}</span><strong>{questions[current].question}</strong></div>
           {questions[current].options.map((option, j) => {
             const detail = checked ? result?.details[current] : undefined;
@@ -60,7 +60,7 @@ export default function Quiz({ level, lesson, questions }: Props) {
       </div>
       {finished && result && (
         <div className={`quiz-result ${result.score === result.total ? "perfect" : ""}`} role="status">
-          <strong>{result.score === result.total ? "Parfait !" : "Bonne tentative !"}</strong>
+          <strong>{result.score === result.total ? "Perfect!" : "Good effort!"}</strong>
           <span>Your score: {result.score}/{result.total}. {result.saved ? "Saved." : "Keep practising!"}</span>
         </div>
       )}

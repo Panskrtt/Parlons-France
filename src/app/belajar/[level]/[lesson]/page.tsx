@@ -27,7 +27,7 @@ export default async function LessonPage({ params }: { params: Promise<{ level: 
             <span>{data.quiz.length} quiz items</span>
           </div>
         </div>
-        <div className="lesson-progress" aria-label={`Posisi pelajaran ${index + 1} dari ${lessons.length}`}>
+        <div className="lesson-progress" aria-label={`Lesson ${index + 1} of ${lessons.length}`}>
           <span>Lesson {index + 1} of {lessons.length}</span><div><i style={{ width: `${((index + 1) / lessons.length) * 100}%` }} /></div>
         </div>
       </header>
@@ -50,7 +50,7 @@ export default async function LessonPage({ params }: { params: Promise<{ level: 
 
       <section className="content-section" aria-labelledby="vocab-heading">
         <div className="section-heading compact">
-          <div><span className="section-kicker">Listen and learn</span><h2 id="vocab-heading">Vocabulaire</h2></div>
+          <div><span className="section-kicker">Listen and learn</span><h2 id="vocab-heading">Vocabulary</h2></div>
         </div>
         <div className="vocab-grid">
           {data.vocabulary.map((word) => (

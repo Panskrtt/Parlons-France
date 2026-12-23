@@ -298,7 +298,7 @@ export default function CustomQuiz() {
           {finished && (
             <>
               <div className={`quiz-result ${score === questions.length ? "perfect" : ""}`} role="status">
-                <strong>{score === questions.length ? "Parfait !" : score >= questions.length * 0.7 ? "Très bien !" : "Bonne tentative !"}</strong>
+                <strong>{score === questions.length ? "Perfect!" : score >= questions.length * 0.7 ? "Very good!" : "Good effort!"}</strong>
                 <span>{score} correct answers out of {questions.length} questions.</span>
               </div>
               {weakList.length > 0 && (

@@ -6,34 +6,34 @@ export type QuizQuestion = {
   pairs?: { left: string; right: string }[];
   answer: number | string | string[];
   explanation: string;
-  difficulty?: "mudah" | "sedang" | "sulit";
+  difficulty?: "easy" | "medium" | "hard";
 };
 
 export const quizTopics = [
-  { id: "all", label: "Campuran", description: "Semua topik A1" },
-  { id: "alphabet", label: "Abjad & pelafalan", description: "Huruf dan bunyi dasar" },
-  { id: "articles", label: "Artikel", description: "le, la, les, un, une, des" },
-  { id: "adjectives", label: "Adjektiva", description: "Sifat, gender, dan posisi" },
-  { id: "pronouns", label: "Kata ganti", description: "je, tu, il, elle, nous" },
-  { id: "present", label: "Présent", description: "Être, avoir, dan kata kerja -er" },
-  { id: "irregular", label: "Kata kerja tak beraturan", description: "aller, faire, venir" },
-  { id: "negation", label: "Negasi", description: "ne ... pas" },
-  { id: "questions", label: "Pertanyaan", description: "qui, quoi, où, quand, pourquoi" },
-  { id: "numbers", label: "Angka & waktu", description: "Kosa kata angka dan jam" },
-  { id: "family", label: "Keluarga", description: "Anggota keluarga" },
-  { id: "food", label: "Makanan & minuman", description: "Partitif, restoran, pasar" },
-  { id: "travel", label: "Arah & perjalanan", description: "Stasiun, transportasi, hotel" },
-  { id: "everyday", label: "Percakapan sehari-hari", description: "Belanja, kafe, dan sapaan" },
+  { id: "all", label: "Mixed", description: "All A1 topics" },
+  { id: "alphabet", label: "Alphabet & pronunciation", description: "Letters and basic sounds" },
+  { id: "articles", label: "Articles", description: "le, la, les, un, une, des" },
+  { id: "adjectives", label: "Adjectives", description: "Agreement, gender, and position" },
+  { id: "pronouns", label: "Pronouns", description: "je, tu, il, elle, nous" },
+  { id: "present", label: "Présent", description: "Être, avoir, and -er verbs" },
+  { id: "irregular", label: "Irregular verbs", description: "aller, faire, venir" },
+  { id: "negation", label: "Negation", description: "ne ... pas" },
+  { id: "questions", label: "Questions", description: "qui, quoi, où, quand, pourquoi" },
+  { id: "numbers", label: "Numbers & time", description: "Numbers, dates, and telling time" },
+  { id: "family", label: "Family", description: "Family members" },
+  { id: "food", label: "Food & drink", description: "Partitives, cafés, and markets" },
+  { id: "travel", label: "Directions & travel", description: "Stations, transport, and hotels" },
+  { id: "everyday", label: "Everyday conversation", description: "Shopping, cafés, and greetings" },
   { id: "passe-compose", label: "Passé composé", description: "Pengenalan bentuk lampau" },
-  { id: "futur-proche", label: "Futur proche", description: "aller + infinitif" },
-  { id: "cod", label: "COD", description: "Objet langsung dan pronoms" },
-  { id: "coi", label: "COI", description: "Objet tidak langsung dan lui/leur" },
-  { id: "imparfait", label: "Imparfait", description: "Kebiasaan dan latar lampau" },
-  { id: "futur-simple", label: "Futur simple", description: "Ramalan dan rencana formal" },
-  { id: "conditionnel", label: "Conditionnel présent", description: "Permintaan sopan dan kemungkinan" },
+  { id: "futur-proche", label: "Futur proche", description: "aller + infinitive" },
+  { id: "cod", label: "COD", description: "Direct objects and object pronouns" },
+  { id: "coi", label: "COI", description: "Indirect objects and lui/leur" },
+  { id: "imparfait", label: "Imparfait", description: "Past habits and background" },
+  { id: "futur-simple", label: "Futur simple", description: "Predictions and formal plans" },
+  { id: "conditionnel", label: "Conditionnel présent", description: "Polite requests and possibilities" },
   { id: "relatifs", label: "Pronoms relatifs", description: "qui, que, dont, où" },
-  { id: "y-en", label: "Y & en", description: "Menggantikan tempat dan jumlah" },
-  { id: "comparaison", label: "Perbandingan", description: "plus, moins, aussi, le plus" },
+  { id: "y-en", label: "Y & en", description: "Replacing places and quantities" },
+  { id: "comparaison", label: "Comparisons", description: "plus, moins, aussi, le plus" },
 ] as const;
 
 export const customQuestions: QuizQuestion[] = [

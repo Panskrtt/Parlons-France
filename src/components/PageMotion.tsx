@@ -17,7 +17,11 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     root.classList.add("page-enter");
-    const enterTimer = window.setTimeout(() => root.classList.remove("page-enter"), 760);
+    const enterTimer = window.setTimeout(() => {
+      root.classList.remove("page-enter");
+      measureLessonCards();
+      updateScroll();
+    }, 760);
 
     // Assign varied reveal flavors to semantic blocks (avoid nesting hidden containers)
     const ruleSet: Array<{ selector: string; variant: string; staggerStep?: number }> = [
@@ -25,7 +29,6 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       { selector: "main .section-heading", variant: "fade-up" },
       { selector: "main .level-label", variant: "line-draw" },
       { selector: "main .journey-strip > div", variant: "fade-up", staggerStep: 75 },
-      { selector: "main .lesson-card", variant: "card-tilt", staggerStep: 55 },
       { selector: "main .feature-card:first-child", variant: "slide-left" },
       { selector: "main .feature-card:last-child", variant: "slide-right" },
       { selector: "main .custom-quiz-banner", variant: "slide-left" },
@@ -75,6 +78,36 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       ),
     );
 
+    const lessonCards = Array.from(document.querySelectorAll<HTMLElement>("main .lesson-card"));
+    let cardBaseTops: number[] = [];
+
+    const measureLessonCards = () => {
+      if (lessonCards.length === 0) return;
+      const scrollY = window.scrollY || window.pageYOffset;
+      cardBaseTops = lessonCards.map((card) => {
+        const prevY = card.style.getPropertyValue("--card-y");
+        const prevScale = card.style.getPropertyValue("--card-scale");
+        card.style.setProperty("--card-y", "0px");
+        card.style.setProperty("--card-scale", "1");
+        const top = card.getBoundingClientRect().top + scrollY;
+        if (prevY) card.style.setProperty("--card-y", prevY);
+        if (prevScale) card.style.setProperty("--card-scale", prevScale);
+        return top;
+      });
+    };
+
+    if (!reduceMotion && lessonCards.length > 0) {
+      lessonCards.forEach((card) => card.classList.add("lesson-scroll-card"));
+      measureLessonCards();
+    } else {
+      lessonCards.forEach((card) => {
+        card.style.setProperty("--card-y", "0px");
+        card.style.setProperty("--card-scale", "1");
+        card.style.setProperty("--card-opacity", "1");
+        card.style.setProperty("--card-rx", "0deg");
+      });
+    }
+
     const driftTargets = pathname.startsWith("/belajar/")
       ? Array.from(
           document.querySelectorAll<HTMLElement>(
@@ -83,6 +116,15 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
         )
       : [];
 
+    const settleTimers: number[] = [];
+    const markVisible = (el: HTMLElement) => {
+      if (el.classList.contains("motion-visible")) return;
+      el.classList.add("motion-visible");
+      const rawDelay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
+      const timer = window.setTimeout(() => el.classList.add("motion-settled"), rawDelay + 950);
+      settleTimers.push(timer);
+    };
+
     // Immediately show elements already inside the initial viewport
     const revealInView = () => {
       const vh = window.innerHeight;
@@ -90,7 +132,7 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
         if (el.classList.contains("motion-visible")) return;
         const rect = el.getBoundingClientRect();
         if (rect.top < vh * 0.96 && rect.bottom > -20) {
-          el.classList.add("motion-visible");
+          markVisible(el);
         }
       });
     };
@@ -104,7 +146,7 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const target = entry.target as HTMLElement;
-              target.classList.add("motion-visible");
+              markVisible(target);
               observer?.unobserve(target);
             }
           });
@@ -115,7 +157,7 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       toReveal.forEach((el) => observer?.observe(el));
       window.requestAnimationFrame(revealInView);
     } else {
-      toReveal.forEach((el) => el.classList.add("motion-visible"));
+      toReveal.forEach((el) => el.classList.add("motion-visible", "motion-settled"));
     }
 
     // Continuous scroll-linked transforms & progress indicators
@@ -154,6 +196,27 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
           const drift = Math.max(-10, Math.min(10, (vh * 0.5 - rect.top - rect.height * 0.5) * 0.018));
           el.style.setProperty("--scroll-drift", `${drift.toFixed(2)}px`);
         });
+
+        // Continuous scroll-linked rise wave for lesson cards (re-animates both directions)
+        if (lessonCards.length > 0 && cardBaseTops.length === lessonCards.length) {
+          const isTwoCol = window.innerWidth > 920;
+          const startRatio = 1.04;
+          const endRatio = 0.66;
+          lessonCards.forEach((card, idx) => {
+            const colDelay = isTwoCol ? (idx % 2) * (vh * 0.06) : 0;
+            const naturalTop = cardBaseTops[idx] - scrollY;
+            const startY = vh * startRatio + colDelay;
+            const endY = vh * endRatio + colDelay;
+            const raw = (startY - naturalTop) / (startY - endY);
+            const clamped = Math.max(0, Math.min(1, raw));
+            const eased = 1 - Math.pow(1 - clamped, 3);
+
+            card.style.setProperty("--card-y", `${((1 - eased) * 72).toFixed(2)}px`);
+            card.style.setProperty("--card-scale", `${(0.9 + eased * 0.1).toFixed(4)}`);
+            card.style.setProperty("--card-opacity", `${(0.08 + eased * 0.92).toFixed(3)}`);
+            card.style.setProperty("--card-rx", `${((1 - eased) * 11).toFixed(2)}deg`);
+          });
+        }
       }
 
       rafId = 0;
@@ -164,21 +227,40 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       rafId = window.requestAnimationFrame(updateScroll);
     };
 
+    const onResize = () => {
+      measureLessonCards();
+      onScroll();
+    };
+
     updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+
+    let resizeObserver: ResizeObserver | undefined;
+    const mainEl = document.querySelector("main");
+    if (!reduceMotion && "ResizeObserver" in window && mainEl && lessonCards.length > 0) {
+      resizeObserver = new ResizeObserver(() => {
+        measureLessonCards();
+        onScroll();
+      });
+      resizeObserver.observe(mainEl);
+    }
 
     // Safety fallback so nothing ever stays invisible on short/tall jumps
     const safetyTimer = window.setTimeout(() => {
       revealInView();
+      measureLessonCards();
+      updateScroll();
     }, 600);
 
     return () => {
       window.clearTimeout(enterTimer);
       window.clearTimeout(safetyTimer);
+      settleTimers.forEach((t) => window.clearTimeout(t));
       root.classList.remove("page-enter");
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
     };

@@ -39,7 +39,7 @@ export default function Dictionary({ words }: { words: DictionaryWord[] }) {
             placeholder="Search a French or English word..."
           />
         </label>
-        <div className="dictionary-filter" aria-label="Filter tingkat">
+        <div className="dictionary-filter" aria-label="Filter by level">
           {[["all", "All"], ["a1", "A1"], ["a2", "A2"]].map(([id, label]) => (
             <button type="button" key={id} className={level === id ? "selected" : ""} onClick={() => setLevel(id)}>
               {label}
@@ -70,7 +70,7 @@ export default function Dictionary({ words }: { words: DictionaryWord[] }) {
         </div>
       ) : (
         <div className="dictionary-empty">
-          <strong>Aucun résultat</strong>
+          <strong>No results found</strong>
           <span>Try another word or change the level filter.</span>
         </div>
       )}

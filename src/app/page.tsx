@@ -64,7 +64,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="hero-art" aria-label="Ilustrasi belajar bahasa Prancis">
+        <div className="hero-art" aria-label="Illustration for learning French">
           <div className="hero-art-grid" aria-hidden="true" />
           <div className="art-sun" aria-hidden="true" />
 

@@ -8,6 +8,21 @@ type MemoryState = "unknown" | "uncertain" | "known";
 type Progress = Record<string, { state: MemoryState; reviews: number; lastSeen: number }>;
 
 const SESSION_SIZE = 20;
+const categoryLabels: Record<DrillWord["category"], string> = {
+  Sapaan: "Greetings",
+  Angka: "Numbers",
+  Keluarga: "Family",
+  Makan: "Food & drink",
+  Perjalanan: "Travel",
+  Rumah: "Home",
+  "Kata kerja": "Verbs",
+  Sifat: "Adjectives",
+  Waktu: "Time",
+  "Sekolah & kerja": "School & work",
+  Umum: "Everyday words",
+  "Vie courante": "Daily life",
+  Ungkapan: "Useful phrases",
+};
 
 function shuffleWords(words: DrillWord[]) {
   const shuffled = [...words];
@@ -127,7 +142,7 @@ export default function AnkiDrill() {
         <label>
           <span>Session topic</span>
           <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            {categories.map((item) => <option value={item} key={item}>{item}</option>)}
+            {categories.map((item) => <option value={item} key={item}>{categoryLabels[item as DrillWord["category"]] ?? item}</option>)}
           </select>
         </label>
         <label>
@@ -144,7 +159,7 @@ export default function AnkiDrill() {
       {!complete && current ? (
         <section className="anki-session" aria-live="polite">
           <div className="anki-meta">
-            <span>{current.category}</span>
+            <span>{categoryLabels[current.category]}</span>
             <strong>{index + 1} / {queue.length}</strong>
           </div>
           <div className="anki-progress"><span style={{ width: `${((index + 1) / queue.length) * 100}%` }} /></div>
@@ -170,7 +185,7 @@ export default function AnkiDrill() {
               {direction === "fr-id" ? "Reveal English meaning" : "Reveal French phrase"}
             </button>
           ) : (
-            <div className="anki-rating" aria-label="Penilaian ingatan">
+            <div className="anki-rating" aria-label="Rate your recall">
               <button type="button" className="rating unknown" onClick={() => rate("unknown")}>
                 <strong>Still learning</strong><span>Review it now</span>
               </button>
